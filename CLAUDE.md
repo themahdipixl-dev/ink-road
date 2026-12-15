@@ -9,8 +9,14 @@ Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the need
 | Task | File |
 |---|---|
 | Colors, sizes, names, tuning numbers | `core/constants.gd` |
+| Signals | `autoload/event_bus.gd` |
+| Coins, stars, level progress | `autoload/game_state.gd` |
+| Save format, load/write | `autoload/save_service.gd` |
+| Sound, music | `autoload/audio_service.gd` |
+| Event logging | `autoload/analytics.gd` |
+| Save persistence test | `tools/test_save.gd`, `tools/test_save.tscn` |
 | Boot screen | `ui/boot.gd`, `scenes/boot.tscn` |
-| Project settings | `project.godot` |
+| Project settings, autoload order | `project.godot` |
 | Signals, formats, economy | `docs/REGISTRY.md` |
 
 ## Layout
@@ -36,7 +42,7 @@ Branch `stage-N`, one-line English commits (`stage 3: road building`), PR to `ma
 `.godot/`, `*.import`, `*.uid`, binaries in `fonts/`, `audio/`; large `.tscn` files.
 
 ## Test
-`godot --headless --path . --import` (once), then `godot --headless --path . --quit`. Tests print one line: `TEST PASS: x` / `TEST FAIL: x - reason`.
+`godot --headless --path . --import` (once), then `godot --headless --path . --quit`. Save: `godot --headless --path . res://tools/test_save.tscn`. Tests print one line: `TEST PASS: x` / `TEST FAIL: x - reason`.
 
 ## Final reply (short, max about 15 lines)
 Files, manual test steps, then in Persian:

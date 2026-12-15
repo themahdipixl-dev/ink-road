@@ -14,3 +14,8 @@ const COLOR_ERROR: Color = Color("#C0392B")  # errors only
 const BASE_SIZE: Vector2i = Vector2i(1080, 1920)
 const MIN_TOUCH_SIZE: float = 96.0
 const FONT_SIZE_TITLE: int = 120
+
+# Save and progress
+const SAVE_PATH: String = "user://save.json"
+const SAVE_VERSION: int = 1
+const MAX_LEVEL_STARS: int = 3
