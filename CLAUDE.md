@@ -1,0 +1,53 @@
+# Ink Road: project map
+
+Godot 4.8, GDScript, Compatibility renderer, portrait 1080x1920. Repo `themahdipixl-dev/ink-road`. Chat with the user in Persian; code, comments and docs in English; Persian only in game text.
+
+## Start of every chat
+Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the needed part of `docs/REGISTRY.md`. If the previous stage is unfinished, say so and wait.
+
+## Which file for which task
+| Task | File |
+|---|---|
+| Colors, sizes, names, tuning numbers | `core/constants.gd` |
+| Boot screen | `ui/boot.gd`, `scenes/boot.tscn` |
+| Project settings | `project.godot` |
+| Signals, formats, economy | `docs/REGISTRY.md` |
+
+## Layout
+`autoload/` services, `core/` game logic, `ui/`, `scenes/`, `data/` JSON (+`levels/`), `tools/`, `fonts/`, `audio/`, `translations/`, `docs/`.
+
+## Rules
+- Do only the requested stage. If too big, split into Na/Nb (about 8 new/changed files max).
+- Static typing, snake_case, one job per file, about 8KB max. One `class_name` per non-autoload class file.
+- Each script starts with `##`: what it does and must NOT do.
+- No magic numbers: `core/constants.gd` or JSON. Data lives in JSON, not code.
+- Build nodes in code (`_ready()`, `_draw()`); if a `.tscn` is needed, keep it minimal.
+- UI and logic talk only through `EventBus` signals.
+- No commented-out code, `_old`/`_v2` files or duplicate logic.
+- Targeted edits for existing files; full rewrite only if <150 lines or >40% changes.
+- Check any external API/version (ads, IAP, stores, engine) on the web before coding.
+- Never commit keystores, passwords or API keys.
+- Do not repeat code in chat.
+
+## Git
+Branch `stage-N`, one-line English commits (`stage 3: road building`), PR to `main`. In the same change update `docs/PROGRESS.md`, this file table, and `docs/REGISTRY.md` if contracts changed.
+
+## Do not read
+`.godot/`, `*.import`, `*.uid`, binaries in `fonts/`, `audio/`; large `.tscn` files.
+
+## Test
+`godot --headless --path . --import` (once), then `godot --headless --path . --quit`. Tests print one line: `TEST PASS: x` / `TEST FAIL: x - reason`.
+
+## Final reply (short, max about 15 lines)
+Files, manual test steps, then in Persian:
+```
+## گزارش مرحله N — عنوان
+- وضعیت:
+- شاخه / PR / کامیت‌ها:
+- فایل‌های جدید:
+- فایل‌های تغییرکرده:
+- API/سیگنال/ساختار داده‌ی جدید:
+- تغییر در Registry:
+- مشکلات شناخته‌شده:
+- مرحله‌ی بعد پیشنهادی:
+```

@@ -1,0 +1,22 @@
+# Godot 4
+.godot/
+/android/
+*.tmp
+
+# Builds
+/build/
+*.apk
+*.aab
+*.idsig
+
+# Secrets: never commit
+*.keystore
+*.jks
+*.pem
+*.key
+.env
+secrets.*
+
+# OS
+.DS_Store
+Thumbs.db
