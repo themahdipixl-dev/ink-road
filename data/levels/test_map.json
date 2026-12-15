@@ -1,0 +1,15 @@
+{
+  "id": 0,
+  "name_key": "TEST_MAP",
+  "nodes": [
+    {"id": "silk_src", "type": "producer", "pos": [200, 400], "good": "silk", "rate": 0.5},
+    {"id": "spice_src", "type": "producer", "pos": [850, 450], "good": "spice", "rate": 0.4},
+    {"id": "carpet_src", "type": "producer", "pos": [250, 1050], "good": "carpet", "rate": 0.3},
+    {"id": "saffron_src", "type": "producer", "pos": [800, 1750], "good": "saffron", "rate": 0.2},
+    {"id": "tea_src", "type": "producer", "pos": [540, 250], "good": "tea", "rate": 0.3},
+    {"id": "hub", "type": "junction", "pos": [540, 900]},
+    {"id": "town_a", "type": "consumer", "pos": [860, 1250], "demand": {"silk": 10}},
+    {"id": "town_b", "type": "consumer", "pos": [250, 1600], "demand": {"carpet": 6, "saffron": 4}},
+    {"id": "far_town", "type": "consumer", "pos": [1350, 900], "demand": {"tea": 5}}
+  ]
+}

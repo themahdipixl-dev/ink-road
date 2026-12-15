@@ -19,3 +19,24 @@ const FONT_SIZE_TITLE: int = 120
 const SAVE_PATH: String = "user://save.json"
 const SAVE_VERSION: int = 1
 const MAX_LEVEL_STARS: int = 3
+
+# Map drawing (design space px)
+const CITY_RADIUS: float = 64.0
+const JUNCTION_RADIUS: float = 36.0
+const CITY_OUTLINE_WIDTH: float = 8.0
+const HEX_SIDES: int = 6
+const ARC_POINTS: int = 48
+const GOOD_ICON_RADIUS: float = 22.0
+const GOOD_ICON_SPACING: float = 56.0
+const STAR_POINTS: int = 5
+const STAR_INNER_RATIO: float = 0.45
+const CITY_COUNT_FONT_SIZE: int = 40
+const CITY_COUNT_OFFSET: float = 56.0
+const JUNCTION_DOT_RADIUS: float = 12.0
+
+# Camera
+const CAMERA_ZOOM_MIN: float = 0.5
+const CAMERA_ZOOM_MAX: float = 2.5
+const CAMERA_WHEEL_STEP: float = 1.1
+const CAMERA_PAN_MARGIN: float = 300.0
+const CAMERA_MIN_PINCH_DISTANCE: float = 10.0

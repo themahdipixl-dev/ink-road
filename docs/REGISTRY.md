@@ -16,6 +16,15 @@ Route puzzle + tycoon with an idle meta layer. Cities are nodes; the player drag
 ## Node types
 `producer` (rate/s), `consumer` (demand), `junction` (branching; storage later).
 
+## Input
+Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEventScreenTouch` / `InputEventScreenDrag` (mouse works on desktop through emulation). Mouse wheel (`InputEventMouseButton`) is used only for desktop zoom. Map input goes through `_unhandled_input`.
+
+## Map classes (stage 2)
+- `City` (Node2D): `setup(node_dict)`, `city_id`, `type` (`City.Type`), `good`, `demand`, `contains_point(world_pos)`, `get_touch_radius()` (>= 48px).
+- `Goods`: `SHAPES`, `draw_icon(canvas, good, center, radius, color)`. `ShapeDraw`: `regular_polygon`, `star`.
+- `MapCamera` (Camera2D): one-finger pan, pinch/wheel zoom 0.5-2.5, `is_pan_blocked: Callable(world_pos) -> bool`, `screen_to_world(pos)`.
+- Test map: `data/levels/test_map.json` (same node format as level JSON).
+
 ## EventBus signals
 ```gdscript
 signal level_started(level_id: int)
