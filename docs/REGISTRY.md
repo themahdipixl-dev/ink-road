@@ -1,0 +1,69 @@
+# Registry: contracts between stages
+Any change must be noted in the stage report.
+
+## Game
+Route puzzle + tycoon with an idle meta layer. Cities are nodes; the player drags roads between them (roads cost money, length sets travel time); caravans move goods automatically. Goal: deliver amounts within budget and time (2-4 min per level). Markets: Cafe Bazaar, Myket, Google Play. Android first.
+
+## Tech
+- No image files: `_draw()`, Line2D, Polygon. Only fonts and audio are external.
+- Black on plain white; gold `#C9A227` money/goals, red `#C0392B` errors.
+- Languages fa (RTL) and en; font Vazirmatn (OFL).
+- Ads and payment behind `AdService` / `IAPService`.
+
+## Goods (distinct shapes)
+`silk` circle, `spice` triangle, `carpet` square, `saffron` diamond, `tea` star.
+
+## Node types
+`producer` (rate/s), `consumer` (demand), `junction` (branching; storage later).
+
+## EventBus signals
+```gdscript
+signal level_started(level_id: int)
+signal level_completed(level_id: int, stars: int, stats: Dictionary)
+signal level_failed(level_id: int, reason: String) # "budget" | "time"
+signal road_built(road_id: int, a_id: String, b_id: String, cost: int)
+signal road_removed(road_id: int)
+signal caravan_spawned(caravan_id: int)
+signal caravan_arrived(caravan_id: int)
+signal goods_delivered(node_id: String, good: String, amount: int)
+signal order_progress(good: String, current: int, target: int)
+signal budget_changed(left: int)
+signal coins_changed(total: int)
+signal stars_changed(total: int)
+signal ad_reward_granted(placement: String)
+signal purchase_completed(product_id: String)
+signal language_changed(code: String)
+signal scene_change_requested(scene_path: String)
+```
+
+## Level JSON (`data/levels/level_001.json`)
+```json
+{"id":1,"name_key":"LEVEL_1","budget":300,"time_limit":120,
+ "road_cost_per_unit":0.2,"caravan_capacity":4,"caravan_speed":120,
+ "nodes":[
+  {"id":"a","type":"producer","pos":[200,500],"good":"silk","rate":0.5},
+  {"id":"b","type":"consumer","pos":[800,1300],"demand":{"silk":10}},
+  {"id":"j1","type":"junction","pos":[500,900]}],
+ "preset_roads":[["a","j1"]],
+ "goals":{"deliver":{"silk":10}},
+ "stars":{"two_budget_left":50,"three_time_left":40}}
+```
+Positions are in 1080x1920 space. 1 star: goal done. 2: also budget left >= `two_budget_left`. 3: 2 stars and time left >= `three_time_left`.
+
+## Save (`user://save.json`)
+```json
+{"version":1,"coins":0,"total_stars":0,"level_stars":{"1":3},
+ "owned_posts":["post_1"],"upgrades":{"speed":0,"capacity":0,"road_discount":0},
+ "last_seen_unix":0,
+ "settings":{"language":"fa","sfx":true,"music":true,"haptics":true},
+ "ads_removed":false,"daily":{"last_date":"","streak":0},"analytics_id":""}
+```
+
+## Economy (initial)
+- 1 star = 10 coins; completion bonus 20 coins.
+- First trading post: 200 coins, 1 coin/s, offline cap 8h.
+- Upgrades: 5 levels, each price x1.8 the previous.
+- Meta: permanent coins, trading posts, upgrades (speed, capacity, road discount), daily mission, weekly map, simple season pass.
+
+## Rewarded ad placements
+`level_double_reward`, `level_extra_budget`, `idle_collect_x2`, `daily_gift`, `hint`
