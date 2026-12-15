@@ -3,7 +3,7 @@
 | Stage | Title | Status | Date |
 |---|---|---|---|
 | 0 | Project setup | done, needs local run test | 2026-12-15 |
-| 1 | Base autoloads | todo | |
+| 1 | Base autoloads | done | 2026-12-15 |
 | 2 | Map drawing, camera | todo | |
 | 3 | Road building | todo | |
 | 4 | Caravans, pathfinding | todo | |
@@ -23,4 +23,5 @@
 | 18 | Live ops | todo | |
 
 ## Notes
-- Stage 0: Godot 4.8 stable (released 2026-12-10). No autoloads yet. Godot creates `*.uid` files on first open; commit them.
+- Stage 0: Godot 4.8 stable (released 2026-12-10). Godot creates `*.uid` files on first open; commit them.
+- Stage 1: tested headless on Godot 4.8 (Linux). A corrupt save loads as defaults and is overwritten on the next change; backup and migration belong to stage 9.

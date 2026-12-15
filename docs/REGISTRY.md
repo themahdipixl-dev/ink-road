@@ -36,6 +36,12 @@ signal language_changed(code: String)
 signal scene_change_requested(scene_path: String)
 ```
 
+## Autoload API (load order as listed)
+- `SaveService`: `load_data(path) -> Dictionary`, `save_data(data, path) -> bool`, `default_data()`.
+- `Analytics`: `log_event(event_name, params)`.
+- `AudioService`: `play_sfx(name)`, `play_music(name)`.
+- `GameState`: `coins`, `total_stars`, `add_coins(n)`, `spend_coins(n) -> bool`, `get_level_stars(id)`, `is_level_completed(id)`, `set_level_stars(id, stars)`. Records stars on `level_completed`.
+
 ## Level JSON (`data/levels/level_001.json`)
 ```json
 {"id":1,"name_key":"LEVEL_1","budget":300,"time_limit":120,
