@@ -30,6 +30,7 @@ func _ready() -> void:
 
 # Mock ad: the reward is granted at once. Stage 15 replaces this with AdService.
 func _collect_doubled() -> void:
+	EventBus.ad_shown.emit(Constants.PLACEMENT_IDLE_X2)
 	EventBus.ad_reward_granted.emit(Constants.PLACEMENT_IDLE_X2)
 	_collect(Constants.AD_REWARD_MULTIPLIER)
 

@@ -3,6 +3,7 @@ extends RefCounted
 ## Shared constants (colors, sizes, names). Must NOT hold state or logic.
 
 const GAME_NAME: String = "Ink Road"
+const CONTACT_EMAIL: String = ""  # set before release
 
 # Colors
 const COLOR_BG: Color = Color("#FFFFFF")
@@ -40,7 +41,6 @@ const LOC_FONT_FALLBACKS: Array[String] = ["Vazirmatn", "Noto Sans Arabic", "Not
 # Meta layer
 const HEARTBEAT_SEC: float = 30.0  # how often last_seen is stored while playing
 const CLOCK_RESYNC_SEC: int = 86400
-const AD_REWARD_MULTIPLIER: int = 2
 const PLACEMENT_IDLE_X2: String = "idle_collect_x2"
 const META_MAP_SIZE: Vector2 = Vector2(900.0, 1180.0)
 const META_POST_SIZE: Vector2 = Vector2(400.0, 190.0)
@@ -90,10 +90,11 @@ const ROAD_COST_OFFSET: Vector2 = Vector2(-100.0, -90.0)
 const CARAVAN_SIZE: float = 56.0
 const CARAVAN_FONT_SIZE: int = 36
 
-# Economy
+# Economy (money numbers live in data/economy.json)
 const PRODUCER_QUEUE_CAPACITY: int = 12
 const CARAVAN_COUNT_DEFAULT: int = 1
 const DISPATCH_INTERVAL_SEC: float = 0.25
+static var AD_REWARD_MULTIPLIER: int = Economy.reward("ad_multiplier")
 
 # Level rules
 const START_LEVEL: int = 1
@@ -101,9 +102,9 @@ const LEVEL_COUNT: int = 10  # raise when levels are added
 const MAX_GOODS_PER_CONSUMER: int = 2  # the city drawing fits two
 const LOSE_CHECK_INTERVAL_SEC: float = 1.0
 const UNREACHABLE_COST: int = 1000000000
-const COINS_PER_STAR: int = 10
-const COINS_LEVEL_BONUS: int = 20
-const COINS_REPLAY: int = 5  # replay without more stars
+static var COINS_PER_STAR: int = Economy.reward("coins_per_star")
+static var COINS_LEVEL_BONUS: int = Economy.reward("level_bonus")
+static var COINS_REPLAY: int = Economy.reward("replay")  # replay without more stars
 
 # Daily mission and weekly map (generated levels use negative ids and never store stars)
 const DAILY_LEVEL_ID: int = -1
@@ -114,12 +115,12 @@ const WEEKLY_SEED_MULT: int = 104729
 const WEEKLY_SEED_SALT: int = 31
 const DAILY_DIFFICULTY: Array[int] = [1, 2, 2, 3, 3, 4, 4]  # generator tier per weekday, Monday first
 const WEEKLY_DIFFICULTY: int = 5
-const DAILY_REWARD_BASE: int = 30
-const DAILY_STREAK_STEP: int = 10  # extra coins per streak day
-const DAILY_STREAK_CAP: int = 7  # streak days that still add coins
 const DAILY_STREAK_MAX: int = 100000
-const WEEKLY_REWARD_BASE: int = 100
-const WEEKLY_REWARD_PER_STAR: int = 30
+static var DAILY_REWARD_BASE: int = Economy.reward("daily_base")
+static var DAILY_STREAK_STEP: int = Economy.reward("daily_streak_step")  # extra coins per streak day
+static var DAILY_STREAK_CAP: int = Economy.reward("daily_streak_cap")  # streak days that still add coins
+static var WEEKLY_REWARD_BASE: int = Economy.reward("weekly_base")
+static var WEEKLY_REWARD_PER_STAR: int = Economy.reward("weekly_per_star")
 
 # Scenes and flow
 const SCENE_BOOT: String = "res://scenes/boot.tscn"
@@ -165,6 +166,8 @@ const RESULT_STAR_SPACING: float = 190.0
 
 # Menus (screen space)
 const MENU_BUTTON_SIZE: Vector2 = Vector2(640.0, 140.0)
+const SETTINGS_BUTTON_HEIGHT: float = 108.0
+const SETTINGS_SEPARATION: int = 16
 const MENU_SEPARATION: int = 48
 const MENU_TITLE_FONT_SIZE: int = 96
 const LEVEL_GRID_COLUMNS: int = 3

@@ -18,6 +18,7 @@ signal restart_requested
 signal budget_changed(left: int)
 signal coins_changed(total: int)
 signal stars_changed(total: int)
+signal ad_shown(placement: String)
 signal ad_reward_granted(placement: String)
 signal purchase_completed(product_id: String)
 signal language_changed(code: String)

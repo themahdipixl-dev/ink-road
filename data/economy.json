@@ -1,0 +1,18 @@
+{
+ "rewards": {"coins_per_star": 10, "level_bonus": 20, "replay": 5, "daily_base": 30, "daily_streak_step": 10, "daily_streak_cap": 7, "weekly_base": 100, "weekly_per_star": 30, "ad_multiplier": 2},
+ "offline_cap_sec": 28800,
+ "posts": [
+  {"id": "post_1", "name": "Kashan", "price": 200, "income_per_hour": 10, "pos": [220, 1000]},
+  {"id": "post_2", "name": "Yazd", "price": 600, "income_per_hour": 25, "pos": [640, 830]},
+  {"id": "post_3", "name": "Kerman", "price": 1500, "income_per_hour": 60, "pos": [260, 600]},
+  {"id": "post_4", "name": "Merv", "price": 4000, "income_per_hour": 150, "pos": [660, 380]},
+  {"id": "post_5", "name": "Samarkand", "price": 10000, "income_per_hour": 350, "pos": [360, 140]}
+ ],
+ "price_growth": 1.8,
+ "upgrades": [
+  {"key": "speed", "name": "Caravan speed", "base_price": 100, "max_level": 5, "step": 0.1, "effect": "+10% per level"},
+  {"key": "capacity", "name": "Caravan capacity", "base_price": 150, "max_level": 5, "step": 1, "effect": "+1 per level"},
+  {"key": "road_discount", "name": "Road discount", "base_price": 120, "max_level": 5, "step": 0.05, "effect": "-5% per level"}
+ ],
+ "sim": {"days": 30, "levels_per_day": 3, "level_stars": 2, "collects_per_day": 2}
+}

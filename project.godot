@@ -8,6 +8,7 @@ config/name="Ink Road"
 run/main_scene="res://scenes/boot.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/quit_on_go_back=false
+run/max_fps=60
 boot_splash/bg_color=Color(1, 1, 1, 1)
 
 [autoload]

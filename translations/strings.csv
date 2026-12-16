@@ -35,13 +35,18 @@ SETTING_DIGITS,Digits,ارقام
 SETTING_ON,On,روشن
 SETTING_OFF,Off,خاموش
 SETTING_REPLAY_TUTORIAL,Replay tutorial,تکرار آموزش
+SETTING_PRIVACY,Privacy,حریم خصوصی
+SETTING_ANALYTICS,Usage log,ثبت آمار بازی
+SETTING_CONTACT,Contact us,تماس با ما
+SETTING_CONTACT_NONE,No address yet,نشانی هنوز ثبت نشده
+PRIVACY_TEXT,"The game keeps your progress and a simple usage log on this device only. Nothing is sent anywhere, and no personal information is collected.","بازی پیشرفت شما و آمار ساده‌ی بازی را فقط روی همین دستگاه نگه می‌دارد. چیزی به جایی فرستاده نمی‌شود و هیچ اطلاعات شخصی جمع‌آوری نمی‌شود."
 SETTING_RESET,Reset progress (debug),بازنشانی پیشرفت (دیباگ)
 SETTING_RESET_CONFIRM,Tap again to erase,برای پاک کردن دوباره بزنید
 SETTING_RESET_DONE,Progress erased,پیشرفت پاک شد
 POSTS_TITLE,Trading posts,پایگاه‌های تجاری
-POSTS_SUMMARY,%d coins    +%d/s offline,%d سکه    +%d در ثانیه آفلاین
+POSTS_SUMMARY,%d coins    +%d/h offline,%d سکه    +%d در ساعت آفلاین
 POST_OWNED,Owned,خریداری شد
-POST_INCOME,+%d/s,+%d در ثانیه
+POST_INCOME,+%d/h,+%d در ساعت
 POST_1,Kashan,کاشان
 POST_2,Yazd,یزد
 POST_3,Kerman,کرمان

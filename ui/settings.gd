@@ -1,7 +1,7 @@
 extends Control
-## Settings: sound, music and vibration toggles, language, digit style, a tutorial replay button and
-## a debug-only progress reset. Saves through GameState and announces a change with `setting_changed`.
-## Must NOT apply the settings itself (AudioService, Haptics and Loc read them).
+## Settings: sound, music and vibration toggles, language, digit style, tutorial replay, privacy,
+## contact and a debug-only progress reset. Saves through GameState and announces a change with
+## `setting_changed`. Must NOT apply the settings itself (AudioService, Haptics and Loc read them).
 
 const TOGGLES: Dictionary = {"sfx": "SETTING_SFX", "music": "SETTING_MUSIC", "haptics": "SETTING_HAPTICS"}
 
@@ -14,7 +14,7 @@ func _ready() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", Constants.UI_PADDING)
+	column.add_theme_constant_override("separation", Constants.SETTINGS_SEPARATION)
 	center.add_child(column)
 	column.add_child(UiFactory.label(Loc.t("SETTINGS_TITLE"), Constants.MENU_TITLE_FONT_SIZE))
 	for key: String in TOGGLES:
@@ -22,9 +22,14 @@ func _ready() -> void:
 	_add_language(column)
 	_add_digits(column)
 	column.add_child(UiFactory.menu_button(Loc.t("SETTING_REPLAY_TUTORIAL"), _on_replay_tutorial_pressed))
+	column.add_child(UiFactory.menu_button(Loc.t("SETTING_PRIVACY"), func() -> void: add_child(PrivacyPanel.new())))
+	_add_contact(column)
 	if OS.is_debug_build():
 		_add_reset(column)
 	column.add_child(UiFactory.scene_button(Loc.t("BACK"), Constants.SCENE_MAIN_MENU))
+	for child in column.get_children():
+		if child is Button:
+			(child as Button).custom_minimum_size.y = Constants.SETTINGS_BUTTON_HEIGHT
 
 
 func _add_toggle(parent: Control, key: String, title_key: String) -> void:
@@ -71,6 +76,18 @@ func _add_digits(parent: Control) -> void:
 
 func _digits_text() -> String:
 	return "%s: %s" % [Loc.t("SETTING_DIGITS"), Loc.digits("123")]
+
+
+# Opens the mail app; says so on the button while no address is set.
+func _add_contact(parent: Control) -> void:
+	var button: Button = UiFactory.menu_button(Loc.t("SETTING_CONTACT"), func() -> void: pass)
+	button.pressed.connect(func() -> void:
+		if Constants.CONTACT_EMAIL.is_empty():
+			button.text = Loc.t("SETTING_CONTACT_NONE")
+		else:
+			OS.shell_open("mailto:" + Constants.CONTACT_EMAIL)
+	)
+	parent.add_child(button)
 
 
 # Turns the tutorial back on and opens the first level, where it starts again.

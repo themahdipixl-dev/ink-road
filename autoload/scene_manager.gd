@@ -1,6 +1,6 @@
 extends Node
-## Changes scenes with a fade, applies the language and the shared theme, and handles the back button (Android back, Escape).
-## Must NOT build screens or hold game rules.
+## Changes scenes with a fade, applies the language and the shared theme, handles the back button
+## (Android back, Escape) and saves battery in menus. Must NOT build screens or hold game rules.
 
 var _fade: ColorRect = ColorRect.new()
 var _busy: bool = false
@@ -8,6 +8,7 @@ var _busy: bool = false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	OS.low_processor_usage_mode = true  # redraw only on change until a level opens
 	Loc.apply_language(str(GameState.get_setting(Constants.LOC_SETTING_LANGUAGE)))
 	get_tree().root.theme = ThemeBuilder.build()
 	var layer := CanvasLayer.new()
@@ -53,6 +54,7 @@ func _on_scene_change_requested(scene_path: String) -> void:
 	fade_out.tween_property(_fade, "color:a", 1.0, Constants.FADE_SEC)
 	await fade_out.finished
 	get_tree().paused = false
+	OS.low_processor_usage_mode = scene_path != Constants.SCENE_GAME
 	if get_tree().change_scene_to_file(scene_path) != OK:
 		push_error("Cannot change scene to %s" % scene_path)
 	await get_tree().process_frame

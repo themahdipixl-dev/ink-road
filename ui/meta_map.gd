@@ -41,7 +41,7 @@ func _add_post(entry: Dictionary) -> void:
 
 func _refresh() -> void:
 	_summary.text = Loc.fmt(
-		"POSTS_SUMMARY", [GameState.coins, MetaCatalog.income_per_sec(GameState.get_owned_posts())]
+		"POSTS_SUMMARY", [GameState.coins, MetaCatalog.income_per_hour(GameState.get_owned_posts())]
 	)
 	for entry: Dictionary in MetaCatalog.posts():
 		var post_id: String = entry["id"]
@@ -49,7 +49,7 @@ func _refresh() -> void:
 		var button: Button = _buttons[post_id]
 		var owned: bool = GameState.owns_post(post_id)
 		var state: String = Loc.t("POST_OWNED") if owned else Loc.fmt("COINS_AMOUNT", [int(entry["price"])])
-		button.text = "%s\n%s\n%s" % [post_name, state, Loc.fmt("POST_INCOME", [int(entry["income_per_sec"])])]
+		button.text = "%s\n%s\n%s" % [post_name, state, Loc.fmt("POST_INCOME", [int(entry["income_per_hour"])])]
 		button.disabled = (
 			owned or not GameState.is_post_unlocked(post_id) or GameState.coins < int(entry["price"])
 		)
