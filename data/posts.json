@@ -1,0 +1,7 @@
+{"offline_cap_sec": 28800, "posts": [
+ {"id": "post_1", "name": "Kashan", "price": 200, "income_per_sec": 1, "pos": [220, 1000]},
+ {"id": "post_2", "name": "Yazd", "price": 600, "income_per_sec": 2, "pos": [640, 830]},
+ {"id": "post_3", "name": "Kerman", "price": 1500, "income_per_sec": 4, "pos": [260, 600]},
+ {"id": "post_4", "name": "Merv", "price": 4000, "income_per_sec": 8, "pos": [660, 380]},
+ {"id": "post_5", "name": "Samarkand", "price": 10000, "income_per_sec": 15, "pos": [360, 140]}
+]}

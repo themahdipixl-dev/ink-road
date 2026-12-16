@@ -1,5 +1,8 @@
 extends Control
-## Main menu: title, totals, Play / Settings / Quit. Must NOT hold progress rules.
+## Main menu: title, totals, navigation and the offline income popup. Must NOT hold progress rules.
+
+var _totals: Label
+var _popup: OfflinePopup
 
 
 func _ready() -> void:
@@ -11,8 +14,25 @@ func _ready() -> void:
 	column.add_theme_constant_override("separation", Constants.MENU_SEPARATION)
 	center.add_child(column)
 	column.add_child(UiFactory.label(Constants.GAME_NAME, Constants.FONT_SIZE_TITLE))
-	var totals: String = "%d coins    %d stars" % [GameState.coins, GameState.total_stars]
-	column.add_child(UiFactory.label(totals, Constants.HUD_GOAL_FONT_SIZE, Constants.COLOR_GOLD))
+	_totals = UiFactory.label("", Constants.HUD_GOAL_FONT_SIZE, Constants.COLOR_GOLD)
+	column.add_child(_totals)
 	column.add_child(UiFactory.scene_button("Play", Constants.SCENE_LEVEL_SELECT))
+	column.add_child(UiFactory.scene_button("Trading posts", Constants.SCENE_META_MAP))
+	column.add_child(UiFactory.scene_button("Upgrades", Constants.SCENE_UPGRADES))
 	column.add_child(UiFactory.scene_button("Settings", Constants.SCENE_SETTINGS))
 	column.add_child(UiFactory.menu_button("Quit", func() -> void: get_tree().quit()))
+	EventBus.coins_changed.connect(_update_totals)
+	EventBus.offline_income_ready.connect(_show_income)
+	_update_totals(GameState.coins)
+	_show_income(GameState.get_pending_income())
+
+
+func _update_totals(coins: int) -> void:
+	_totals.text = "%d coins    %d stars" % [coins, GameState.total_stars]
+
+
+func _show_income(amount: int) -> void:
+	if amount <= 0 or is_instance_valid(_popup):
+		return
+	_popup = OfflinePopup.new()
+	add_child(_popup)

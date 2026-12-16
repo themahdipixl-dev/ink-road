@@ -18,11 +18,13 @@ var _graph: MapGraph
 var _queues: Dictionary = {}  # producer id -> OutputQueue
 var _jobs: Dictionary = {}  # caravan id -> Job
 var _dispatch_timer: float = 0.0
+var _capacity_bonus: int = 0
 
 
 ## Reads producers and consumers from `cities`; caravans start at the first producer.
-func setup(graph: MapGraph, cities: Array[City], capacity: int, speed: float, count: int) -> void:
+func setup(graph: MapGraph, cities: Array[City], capacity: int, speed: float, count: int, capacity_bonus: int = 0) -> void:
 	_graph = graph
+	_capacity_bonus = capacity_bonus
 	var start_id: String = ""
 	for city in cities:
 		if city.type == City.Type.PRODUCER:
@@ -123,7 +125,8 @@ func _plan_job(producer_id: String, queue: OutputQueue, capacity: int) -> Job:
 	if consumer_id.is_empty():
 		return null
 	var open: int = orders.open_amount(consumer_id, queue.good)
-	var full_load: int = mini(mini(capacity, open), queue.capacity)
+	# An upgraded caravan leaves as soon as a base load is ready, so the upgrade never adds waiting.
+	var full_load: int = mini(mini(capacity - _capacity_bonus, open), queue.capacity)
 	if queue.available() < full_load:
 		return null  # wait for a full load (or for exactly what the consumer still needs)
 	var job := Job.new()

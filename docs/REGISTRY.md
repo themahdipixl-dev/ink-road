@@ -70,6 +70,14 @@ Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEv
 - `SaveMigration.migrate(data)`: runs one `_upgrade_step` per version from the stored version (missing = 0) to `SAVE_VERSION`; a newer version loads as is. `sanitize(data)`: coins clamped to `0..SAVE_MAX_COINS`, `level_stars` keeps only integer keys with 1-3 stars, `total_stars` recomputed. To change the save format: bump `Constants.SAVE_VERSION`, add a `match` case in `_upgrade_step`, add a test in `tools/test_save.gd`.
 - `GameState.reset_progress()` (debug only, called from Settings when `OS.is_debug_build()`): erases coins, stars and all save files, keeps settings, emits `coins_changed` and `stars_changed`.
 
+## Meta layer (stage 10)
+- `data/posts.json`: `offline_cap_sec`, `posts: [{id, name, price, income_per_sec, pos}]` (bought in order). `data/upgrades.json`: `price_growth`, `upgrades: [{key, name, base_price, max_level, step, effect}]`.
+- `MetaCatalog` (static): `posts()`, `upgrades()`, `income_per_sec(owned)`, `upgrade_price(key, level)`, `upgrade_effect(key, level)`, `offline_cap_sec()`.
+- `IdleIncome` (static): `earned(last_seen, now, per_sec, cap)`, `next_last_seen(last_seen, now)` (never goes back unless more than `CLOCK_RESYNC_SEC` ahead).
+- `GameState`: `buy_post(id)`, `buy_upgrade(key)`, `get_upgrade_level(key)`, `get_owned_posts()`, `get_pending_income()`, `claim_offline_income(multiplier)`. Income accrues into `pending_income` on start and resume; `last_seen_unix` is stored every `HEARTBEAT_SEC`, on every save, pause and exit.
+- Upgrades are applied in `game.gd`: speed x(1+e), capacity +e, road cost x(1-e). `Dispatcher.setup(..., count, capacity_bonus)`: departure waits only for the base load.
+- Save version 2: added `pending_income`.
+
 ## EventBus signals
 ```gdscript
 signal level_started(level_id: int)
@@ -92,6 +100,9 @@ signal ad_reward_granted(placement: String)
 signal purchase_completed(product_id: String)
 signal language_changed(code: String)
 signal scene_change_requested(scene_path: String)
+signal offline_income_ready(amount: int)
+signal post_purchased(post_id: String)
+signal upgrade_purchased(key: String, level: int)
 ```
 
 ## Autoload API (load order as listed)
@@ -118,9 +129,9 @@ signal scene_change_requested(scene_path: String)
 
 ## Save (`user://save.json`, plus `.bak`, `.tmp`, `.corrupt`)
 ```json
-{"version":1,"coins":0,"total_stars":0,"level_stars":{"1":3},
+{"version":2,"coins":0,"total_stars":0,"level_stars":{"1":3},
  "owned_posts":["post_1"],"upgrades":{"speed":0,"capacity":0,"road_discount":0},
- "last_seen_unix":0,
+ "last_seen_unix":0,"pending_income":0,
  "settings":{"language":"fa","sfx":true,"music":true,"haptics":true},
  "ads_removed":false,"daily":{"last_date":"","streak":0},"analytics_id":""}
 ```

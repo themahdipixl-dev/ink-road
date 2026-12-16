@@ -28,6 +28,10 @@ static func sanitize(data: Dictionary) -> Dictionary:
 	for stars: Variant in level_stars.values():
 		total += int(stars)
 	data["total_stars"] = total
+	data["pending_income"] = clampi(_to_int(data.get("pending_income"), 0), 0, Constants.SAVE_MAX_COINS)
+	data["last_seen_unix"] = maxi(_to_int(data.get("last_seen_unix"), 0), 0)
+	data["owned_posts"] = _clean_posts(data.get("owned_posts"))
+	data["upgrades"] = _clean_upgrades(data.get("upgrades"))
 	return data
 
 
@@ -36,6 +40,8 @@ static func _upgrade_step(_data: Dictionary, from_version: int) -> void:
 	match from_version:
 		0:
 			pass  # Version 0 had no version key; the defaults merge adds every new key.
+		1:
+			pass  # Version 2 added pending_income; the defaults merge covers it.
 		_:
 			push_error("No save migration from version %d" % from_version)
 
@@ -49,6 +55,24 @@ static func _clean_level_stars(raw: Variant) -> Dictionary:
 		var stars: int = clampi(_to_int(source[key], 0), 0, Constants.MAX_LEVEL_STARS)
 		if str(key).is_valid_int() and stars > 0:
 			clean[str(key)] = stars
+	return clean
+
+
+static func _clean_posts(raw: Variant) -> Array:
+	var clean: Array = []
+	if raw is Array:
+		for post_id: Variant in raw:
+			if not MetaCatalog.post(str(post_id)).is_empty() and not clean.has(str(post_id)):
+				clean.append(str(post_id))
+	return clean
+
+
+static func _clean_upgrades(raw: Variant) -> Dictionary:
+	var source: Dictionary = raw if raw is Dictionary else {}
+	var clean: Dictionary = {}
+	for entry: Dictionary in MetaCatalog.upgrades():
+		var key: String = entry["key"]
+		clean[key] = clampi(_to_int(source.get(key), 0), 0, int(entry["max_level"]))
 	return clean
 
 

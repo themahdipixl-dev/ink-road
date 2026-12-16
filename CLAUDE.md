@@ -10,9 +10,14 @@ Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the need
 |---|---|
 | Colors, sizes, names, tuning numbers | `core/constants.gd` |
 | Signals | `autoload/event_bus.gd` |
-| Coins, stars, level progress, unlock, settings values, debug reset | `autoload/game_state.gd` |
+| Coins, stars, posts, upgrades, offline income, level progress, unlock, settings values, debug reset | `autoload/game_state.gd` |
 | Save load/write, backup, corrupt-file recovery | `autoload/save_service.gd` |
 | Save version upgrades, sanitizing loaded values | `core/save_migration.gd` |
+| Trading posts and upgrades data, prices, effects | `core/meta_catalog.gd`, `data/posts.json`, `data/upgrades.json` |
+| Offline income math, clock defense | `core/idle_income.gd` |
+| Trading post map | `ui/meta_map.gd`, `scenes/meta_map.tscn` |
+| Upgrade shop | `ui/upgrades.gd`, `scenes/upgrades.tscn` |
+| Offline income popup | `ui/offline_popup.gd` |
 | Coin reward rules for a finished level | `core/reward_calc.gd` |
 | Sound, music | `autoload/audio_service.gd` |
 | Event logging | `autoload/analytics.gd` |

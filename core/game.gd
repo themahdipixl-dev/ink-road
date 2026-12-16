@@ -21,7 +21,9 @@ func _ready() -> void:
 		return
 	var roads := RoadBuilder.new()
 	add_child(roads)
-	roads.setup(_camera, int(map.get("budget", 0)), float(map.get("road_cost_per_unit", 0.0)))
+	var discount: float = MetaCatalog.upgrade_effect("road_discount", GameState.get_upgrade_level("road_discount"))
+	var cost_per_unit: float = float(map.get("road_cost_per_unit", 0.0)) * (1.0 - discount)
+	roads.setup(_camera, int(map.get("budget", 0)), cost_per_unit)
 	for node_data in map["nodes"]:
 		var city := City.new()
 		add_child(city)
@@ -32,13 +34,16 @@ func _ready() -> void:
 		roads.add_preset(pair[0], pair[1])
 	var dispatcher := Dispatcher.new()
 	add_child(dispatcher)
+	var capacity_bonus: int = int(MetaCatalog.upgrade_effect("capacity", GameState.get_upgrade_level("capacity")))
+	var speed_bonus: float = MetaCatalog.upgrade_effect("speed", GameState.get_upgrade_level("speed"))
 	dispatcher.setup(
-		roads.graph, _cities, int(map.get("caravan_capacity", 0)), float(map.get("caravan_speed", 0.0)),
-		int(map.get("caravan_count", Constants.CARAVAN_COUNT_DEFAULT))
+		roads.graph, _cities, int(map.get("caravan_capacity", 0)) + capacity_bonus,
+		float(map.get("caravan_speed", 0.0)) * (1.0 + speed_bonus),
+		int(map.get("caravan_count", Constants.CARAVAN_COUNT_DEFAULT)), capacity_bonus
 	)
 	var runner := LevelRunner.new()
 	add_child(runner)
-	runner.setup(map, ReachCheck.new(roads.graph, _cities, dispatcher, float(map.get("road_cost_per_unit", 0.0))))
+	runner.setup(map, ReachCheck.new(roads.graph, _cities, dispatcher, cost_per_unit))
 
 
 func _on_pause_requested(paused: bool) -> void:

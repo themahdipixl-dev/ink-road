@@ -17,12 +17,22 @@ const FONT_SIZE_TITLE: int = 120
 
 # Save and progress
 const SAVE_PATH: String = "user://save.json"
-const SAVE_VERSION: int = 1
+const SAVE_VERSION: int = 2
 const SAVE_TEMP_SUFFIX: String = ".tmp"
 const SAVE_BACKUP_SUFFIX: String = ".bak"
 const SAVE_CORRUPT_SUFFIX: String = ".corrupt"
 const SAVE_MAX_COINS: int = 1000000000
 const MAX_LEVEL_STARS: int = 3
+
+# Meta layer
+const HEARTBEAT_SEC: float = 30.0  # how often last_seen is stored while playing
+const CLOCK_RESYNC_SEC: int = 86400
+const AD_REWARD_MULTIPLIER: int = 2
+const PLACEMENT_IDLE_X2: String = "idle_collect_x2"
+const META_MAP_SIZE: Vector2 = Vector2(900.0, 1180.0)
+const META_POST_SIZE: Vector2 = Vector2(400.0, 190.0)
+const META_LINE_WIDTH: float = 10.0
+const META_FONT_SIZE: int = 40
 
 # Map drawing (design space px)
 const CITY_RADIUS: float = 64.0
@@ -88,11 +98,15 @@ const SCENE_MAIN_MENU: String = "res://scenes/main_menu.tscn"
 const SCENE_LEVEL_SELECT: String = "res://scenes/level_select.tscn"
 const SCENE_SETTINGS: String = "res://scenes/settings.tscn"
 const SCENE_GAME: String = "res://scenes/game.tscn"
+const SCENE_META_MAP: String = "res://scenes/meta_map.tscn"
+const SCENE_UPGRADES: String = "res://scenes/upgrades.tscn"
 # Back button target per scene; the main menu quits, boot ignores back.
 const BACK_TARGETS: Dictionary = {
 	SCENE_GAME: SCENE_LEVEL_SELECT,
 	SCENE_LEVEL_SELECT: SCENE_MAIN_MENU,
 	SCENE_SETTINGS: SCENE_MAIN_MENU,
+	SCENE_META_MAP: SCENE_MAIN_MENU,
+	SCENE_UPGRADES: SCENE_MAIN_MENU,
 }
 const FADE_SEC: float = 0.25
 const FADE_LAYER: int = 100
