@@ -18,6 +18,10 @@ const FONT_SIZE_TITLE: int = 120
 # Save and progress
 const SAVE_PATH: String = "user://save.json"
 const SAVE_VERSION: int = 1
+const SAVE_TEMP_SUFFIX: String = ".tmp"
+const SAVE_BACKUP_SUFFIX: String = ".bak"
+const SAVE_CORRUPT_SUFFIX: String = ".corrupt"
+const SAVE_MAX_COINS: int = 1000000000
 const MAX_LEVEL_STARS: int = 3
 
 # Map drawing (design space px)
@@ -76,6 +80,7 @@ const LOSE_CHECK_INTERVAL_SEC: float = 1.0
 const UNREACHABLE_COST: int = 1000000000
 const COINS_PER_STAR: int = 10
 const COINS_LEVEL_BONUS: int = 20
+const COINS_REPLAY: int = 5  # replay without more stars
 
 # Scenes and flow
 const SCENE_BOOT: String = "res://scenes/boot.tscn"

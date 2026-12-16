@@ -1,8 +1,10 @@
 extends Control
-## Basic settings: sound, music and vibration toggles saved through GameState.
-## Must NOT apply the settings itself (audio and haptics read them later).
+## Basic settings: sound, music and vibration toggles saved through GameState, plus a
+## debug-only progress reset. Must NOT apply the settings itself (audio and haptics read them).
 
 const TOGGLES: Dictionary = {"sfx": "Sound", "music": "Music", "haptics": "Vibration"}
+
+var _reset_armed: bool = false
 
 
 func _ready() -> void:
@@ -16,6 +18,8 @@ func _ready() -> void:
 	column.add_child(UiFactory.label("Settings", Constants.MENU_TITLE_FONT_SIZE))
 	for key: String in TOGGLES:
 		_add_toggle(column, key, TOGGLES[key] as String)
+	if OS.is_debug_build():
+		_add_reset(column)
 	column.add_child(UiFactory.scene_button("Back", Constants.SCENE_MAIN_MENU))
 
 
@@ -30,3 +34,20 @@ func _add_toggle(parent: Control, key: String, title: String) -> void:
 
 func _toggle_text(key: String, title: String) -> String:
 	return "%s: %s" % [title, "On" if bool(GameState.get_setting(key)) else "Off"]
+
+
+# Two taps: the first arms the button, the second erases coins and stars.
+func _add_reset(parent: Control) -> void:
+	var button: Button = UiFactory.menu_button("Reset progress (debug)", func() -> void: pass)
+	button.pressed.connect(_on_reset_pressed.bind(button))
+	parent.add_child(button)
+
+
+func _on_reset_pressed(button: Button) -> void:
+	if not _reset_armed:
+		_reset_armed = true
+		button.text = "Tap again to erase"
+		return
+	_reset_armed = false
+	GameState.reset_progress()
+	button.text = "Progress erased"

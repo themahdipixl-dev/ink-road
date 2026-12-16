@@ -1,6 +1,6 @@
 extends Node
 ## Permanent progress: coins, level stars and settings. Saves on every change.
-## Must NOT draw UI or compute level rewards.
+## Must NOT draw UI or compute level rewards (see RewardCalc).
 
 var coins: int = 0
 var total_stars: int = 0
@@ -18,7 +18,7 @@ func _ready() -> void:
 func add_coins(amount: int) -> void:
 	if amount <= 0:
 		return
-	_set_coins(coins + amount)
+	_set_coins(mini(coins + amount, Constants.SAVE_MAX_COINS))
 
 
 ## Returns false (and changes nothing) when coins are not enough.
@@ -60,6 +60,19 @@ func get_setting(key: String) -> Variant:
 func set_setting(key: String, value: Variant) -> void:
 	(_data["settings"] as Dictionary)[key] = value
 	_save()
+
+
+## Debug tool: erases coins, stars and all save files, but keeps the settings.
+func reset_progress() -> void:
+	var settings: Dictionary = (_data["settings"] as Dictionary).duplicate()
+	SaveService.delete_files()
+	_data = SaveService.default_data()
+	_data["settings"] = settings
+	coins = 0
+	total_stars = 0
+	_save()
+	EventBus.coins_changed.emit(coins)
+	EventBus.stars_changed.emit(total_stars)
 
 
 func _set_coins(value: int) -> void:

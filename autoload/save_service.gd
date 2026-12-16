@@ -1,24 +1,26 @@
 extends Node
-## Reads and writes the versioned JSON save. Must NOT contain game rules.
+## Reads and writes the versioned JSON save with a backup copy. Must NOT contain game rules.
 
 
-## Defaults for every key, overridden by what is stored on disk.
+## Always returns a complete, migrated and sanitized save. A corrupt main file falls back to
+## the backup, then to defaults; it never crashes.
 func load_data(path: String = Constants.SAVE_PATH) -> Dictionary:
+	var stored: Dictionary = _read_valid(path)
+	if stored.is_empty() and FileAccess.file_exists(path):
+		push_warning("Save file is corrupt, trying the backup: %s" % path)
+		DirAccess.copy_absolute(path, path + Constants.SAVE_CORRUPT_SUFFIX)
+		stored = _read_valid(path + Constants.SAVE_BACKUP_SUFFIX)
 	var data: Dictionary = default_data()
-	if not FileAccess.file_exists(path):
+	if stored.is_empty():
 		return data
-	var json := JSON.new()
-	if json.parse(FileAccess.get_file_as_string(path)) != OK or not json.data is Dictionary:
-		push_warning("Save file is unreadable, using defaults: %s" % path)
-		return data
-	_merge(data, json.data as Dictionary)
-	data["version"] = Constants.SAVE_VERSION
-	return data
+	_merge(data, SaveMigration.migrate(stored))
+	return SaveMigration.sanitize(data)
 
 
-## Writes to a temp file first so a killed app cannot leave a half-written save.
+## Writes to a temp file first so a killed app cannot leave a half-written save. The previous
+## valid save is copied to the backup before it is replaced.
 func save_data(data: Dictionary, path: String = Constants.SAVE_PATH) -> bool:
-	var temp_path: String = path + ".tmp"
+	var temp_path: String = path + Constants.SAVE_TEMP_SUFFIX
 	var file: FileAccess = FileAccess.open(temp_path, FileAccess.WRITE)
 	if file == null:
 		push_warning("Cannot open save file: %s" % error_string(FileAccess.get_open_error()))
@@ -27,7 +29,16 @@ func save_data(data: Dictionary, path: String = Constants.SAVE_PATH) -> bool:
 	file.close()
 	if not stored:
 		return false
+	if not _read_valid(path).is_empty():
+		DirAccess.copy_absolute(path, path + Constants.SAVE_BACKUP_SUFFIX)
 	return DirAccess.rename_absolute(temp_path, path) == OK
+
+
+## Removes the save and every side file (backup, temp, corrupt copy).
+func delete_files(path: String = Constants.SAVE_PATH) -> void:
+	for suffix: String in ["", Constants.SAVE_BACKUP_SUFFIX, Constants.SAVE_TEMP_SUFFIX, Constants.SAVE_CORRUPT_SUFFIX]:
+		if FileAccess.file_exists(path + suffix):
+			DirAccess.remove_absolute(path + suffix)
 
 
 func default_data() -> Dictionary:
@@ -44,6 +55,16 @@ func default_data() -> Dictionary:
 		"daily": {"last_date": "", "streak": 0},
 		"analytics_id": "",
 	}
+
+
+# Empty when the file is missing, unparsable or not a JSON object.
+func _read_valid(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(path)) != OK or not json.data is Dictionary:
+		return {}
+	return json.data as Dictionary
 
 
 # Keeps the default when the stored type is wrong. JSON numbers arrive as float.

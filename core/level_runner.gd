@@ -84,7 +84,8 @@ func _on_goods_delivered(_node_id: String, good: String, amount: int) -> void:
 func _win() -> void:
 	_end()
 	var stars: int = count_stars(_budget, time_left, _two_budget_left, _three_time_left)
-	var coins: int = stars * Constants.COINS_PER_STAR + Constants.COINS_LEVEL_BONUS
+	# Read the old stars before level_completed makes GameState store the new ones.
+	var coins: int = RewardCalc.level_reward(GameState.get_level_stars(_level_id), stars)
 	GameState.add_coins(coins)
 	var stats: Dictionary = {"budget_left": _budget, "time_left": time_left, "coins": coins}
 	Analytics.log_event("level_completed", {"level": _level_id, "stars": stars})
