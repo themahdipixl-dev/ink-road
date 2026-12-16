@@ -13,12 +13,12 @@ func _ready() -> void:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", Constants.UI_PADDING)
 	margin.add_child(column)
-	column.add_child(UiFactory.label("Levels", Constants.MENU_TITLE_FONT_SIZE))
+	column.add_child(UiFactory.label(Loc.t("LEVELS_TITLE"), Constants.MENU_TITLE_FONT_SIZE))
 	column.add_child(
-		UiFactory.label("%d stars" % GameState.total_stars, Constants.HUD_GOAL_FONT_SIZE, Constants.COLOR_GOLD)
+		UiFactory.label(Loc.fmt("STARS_COUNT", [GameState.total_stars]), Constants.HUD_GOAL_FONT_SIZE, Constants.COLOR_GOLD)
 	)
 	column.add_child(_build_grid())
-	column.add_child(UiFactory.scene_button("Back", Constants.SCENE_MAIN_MENU))
+	column.add_child(UiFactory.scene_button(Loc.t("BACK"), Constants.SCENE_MAIN_MENU))
 
 
 func _build_grid() -> ScrollContainer:

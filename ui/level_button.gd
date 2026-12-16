@@ -36,7 +36,7 @@ func _draw_number(center: Vector2, color: Color) -> void:
 	var font: Font = get_theme_default_font()
 	var size_px: int = Constants.LEVEL_NUMBER_FONT_SIZE
 	var baseline := Vector2(0.0, center.y + size_px * 0.35)
-	draw_string(font, baseline, str(_level_id), HORIZONTAL_ALIGNMENT_CENTER, size.x, size_px, color)
+	draw_string(font, baseline, Loc.num(_level_id), HORIZONTAL_ALIGNMENT_CENTER, size.x, size_px, color)
 
 
 func _draw_stars(center: Vector2) -> void:

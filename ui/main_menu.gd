@@ -16,12 +16,12 @@ func _ready() -> void:
 	column.add_child(UiFactory.label(Constants.GAME_NAME, Constants.FONT_SIZE_TITLE))
 	_totals = UiFactory.label("", Constants.HUD_GOAL_FONT_SIZE, Constants.COLOR_GOLD)
 	column.add_child(_totals)
-	column.add_child(UiFactory.scene_button("Play", Constants.SCENE_LEVEL_SELECT))
-	column.add_child(UiFactory.scene_button("Daily", Constants.SCENE_DAILY))
-	column.add_child(UiFactory.scene_button("Trading posts", Constants.SCENE_META_MAP))
-	column.add_child(UiFactory.scene_button("Upgrades", Constants.SCENE_UPGRADES))
-	column.add_child(UiFactory.scene_button("Settings", Constants.SCENE_SETTINGS))
-	column.add_child(UiFactory.menu_button("Quit", func() -> void: get_tree().quit()))
+	column.add_child(UiFactory.scene_button(Loc.t("MENU_PLAY"), Constants.SCENE_LEVEL_SELECT))
+	column.add_child(UiFactory.scene_button(Loc.t("MENU_DAILY"), Constants.SCENE_DAILY))
+	column.add_child(UiFactory.scene_button(Loc.t("MENU_POSTS"), Constants.SCENE_META_MAP))
+	column.add_child(UiFactory.scene_button(Loc.t("MENU_UPGRADES"), Constants.SCENE_UPGRADES))
+	column.add_child(UiFactory.scene_button(Loc.t("MENU_SETTINGS"), Constants.SCENE_SETTINGS))
+	column.add_child(UiFactory.menu_button(Loc.t("MENU_QUIT"), func() -> void: get_tree().quit()))
 	EventBus.coins_changed.connect(_update_totals)
 	EventBus.offline_income_ready.connect(_show_income)
 	_update_totals(GameState.coins)
@@ -29,7 +29,7 @@ func _ready() -> void:
 
 
 func _update_totals(coins: int) -> void:
-	_totals.text = "%d coins    %d stars" % [coins, GameState.total_stars]
+	_totals.text = Loc.fmt("MENU_TOTALS", [coins, GameState.total_stars])
 
 
 func _show_income(amount: int) -> void:

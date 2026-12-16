@@ -14,7 +14,7 @@ func _ready() -> void:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", Constants.UI_PADDING)
 	center.add_child(column)
-	column.add_child(UiFactory.label("Trading posts", Constants.MENU_TITLE_FONT_SIZE))
+	column.add_child(UiFactory.label(Loc.t("POSTS_TITLE"), Constants.MENU_TITLE_FONT_SIZE))
 	_summary = UiFactory.label("", Constants.HUD_GOAL_FONT_SIZE, Constants.COLOR_GOLD)
 	column.add_child(_summary)
 	_canvas.custom_minimum_size = Constants.META_MAP_SIZE
@@ -22,7 +22,7 @@ func _ready() -> void:
 	column.add_child(_canvas)
 	for entry: Dictionary in MetaCatalog.posts():
 		_add_post(entry)
-	column.add_child(UiFactory.scene_button("Back", Constants.SCENE_MAIN_MENU))
+	column.add_child(UiFactory.scene_button(Loc.t("BACK"), Constants.SCENE_MAIN_MENU))
 	EventBus.coins_changed.connect(func(_total: int) -> void: _refresh())
 	EventBus.post_purchased.connect(func(_id: String) -> void: _refresh())
 	_refresh()
@@ -40,15 +40,16 @@ func _add_post(entry: Dictionary) -> void:
 
 
 func _refresh() -> void:
-	_summary.text = "%d coins    +%d/s offline" % [
-		GameState.coins, MetaCatalog.income_per_sec(GameState.get_owned_posts())
-	]
+	_summary.text = Loc.fmt(
+		"POSTS_SUMMARY", [GameState.coins, MetaCatalog.income_per_sec(GameState.get_owned_posts())]
+	)
 	for entry: Dictionary in MetaCatalog.posts():
 		var post_id: String = entry["id"]
+		var post_name: String = Loc.t_or(post_id.to_upper(), str(entry["name"]))
 		var button: Button = _buttons[post_id]
 		var owned: bool = GameState.owns_post(post_id)
-		var state: String = "Owned" if owned else "%d coins" % int(entry["price"])
-		button.text = "%s\n%s\n+%d/s" % [entry["name"], state, int(entry["income_per_sec"])]
+		var state: String = Loc.t("POST_OWNED") if owned else Loc.fmt("COINS_AMOUNT", [int(entry["price"])])
+		button.text = "%s\n%s\n%s" % [post_name, state, Loc.fmt("POST_INCOME", [int(entry["income_per_sec"])])]
 		button.disabled = (
 			owned or not GameState.is_post_unlocked(post_id) or GameState.coins < int(entry["price"])
 		)

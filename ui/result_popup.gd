@@ -15,20 +15,20 @@ func _on_completed(level_id: int, stars: int, stats: Dictionary) -> void:
 	var star_row := StarRow.new()
 	star_row.setup(stars)
 	var coins: Label = UiFactory.label(
-		"+%d coins" % int(stats.get("coins", 0)), Constants.HUD_FONT_SIZE, Constants.COLOR_GOLD
+		Loc.fmt("RESULT_COINS", [int(stats.get("coins", 0))]), Constants.HUD_FONT_SIZE, Constants.COLOR_GOLD
 	)
 	var extra: Array[Control] = [star_row, coins]
 	if stats.has("streak"):
 		extra.append(
 			UiFactory.label(
-				"Streak: %d days" % int(stats["streak"]), Constants.HUD_GOAL_FONT_SIZE, Constants.COLOR_GOLD
+				Loc.fmt("RESULT_STREAK", [int(stats["streak"])]), Constants.HUD_GOAL_FONT_SIZE, Constants.COLOR_GOLD
 			)
 		)
-	_open("Level complete", Constants.COLOR_INK, extra, level_id + 1)
+	_open(Loc.t("RESULT_COMPLETE"), Constants.COLOR_INK, extra, level_id + 1)
 
 
 func _on_failed(_level_id: int, reason: String) -> void:
-	var text: String = "Time is up" if reason == "time" else "Out of budget"
+	var text: String = Loc.t("RESULT_TIME_UP" if reason == "time" else "RESULT_NO_BUDGET")
 	_open(text, Constants.COLOR_ERROR, [], 0)
 
 
@@ -54,11 +54,11 @@ func _open(title: String, color: Color, extra: Array[Control], next_level: int) 
 	var go_next := Callable()
 	if next_level > 0 and next_level <= Constants.LEVEL_COUNT:
 		go_next = _start_level.bind(next_level)
-	column.add_child(UiFactory.button("Next", go_next))
-	column.add_child(UiFactory.button("Retry", func() -> void: EventBus.restart_requested.emit()))
+	column.add_child(UiFactory.button(Loc.t("RESULT_NEXT"), go_next))
+	column.add_child(UiFactory.button(Loc.t("RESULT_RETRY"), func() -> void: EventBus.restart_requested.emit()))
 	var menu_scene: String = Constants.SCENE_DAILY if LevelLoader.is_generated() else Constants.SCENE_LEVEL_SELECT
 	column.add_child(
-		UiFactory.button("Menu", func() -> void: EventBus.scene_change_requested.emit(menu_scene))
+		UiFactory.button(Loc.t("RESULT_MENU"), func() -> void: EventBus.scene_change_requested.emit(menu_scene))
 	)
 	show()
 

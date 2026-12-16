@@ -1,9 +1,9 @@
 extends Control
-## Basic settings: sound, music and vibration toggles saved through GameState, a tutorial
-## replay button, plus a debug-only progress reset. Announces a change with `setting_changed`.
-## Must NOT apply the settings itself (AudioService and Haptics read them).
+## Settings: sound, music and vibration toggles, language, digit style, a tutorial replay button and
+## a debug-only progress reset. Saves through GameState and announces a change with `setting_changed`.
+## Must NOT apply the settings itself (AudioService, Haptics and Loc read them).
 
-const TOGGLES: Dictionary = {"sfx": "Sound", "music": "Music", "haptics": "Vibration"}
+const TOGGLES: Dictionary = {"sfx": "SETTING_SFX", "music": "SETTING_MUSIC", "haptics": "SETTING_HAPTICS"}
 
 var _reset_armed: bool = false
 
@@ -14,29 +14,63 @@ func _ready() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", Constants.MENU_SEPARATION)
+	column.add_theme_constant_override("separation", Constants.UI_PADDING)
 	center.add_child(column)
-	column.add_child(UiFactory.label("Settings", Constants.MENU_TITLE_FONT_SIZE))
+	column.add_child(UiFactory.label(Loc.t("SETTINGS_TITLE"), Constants.MENU_TITLE_FONT_SIZE))
 	for key: String in TOGGLES:
 		_add_toggle(column, key, TOGGLES[key] as String)
-	column.add_child(UiFactory.menu_button("Replay tutorial", _on_replay_tutorial_pressed))
+	_add_language(column)
+	_add_digits(column)
+	column.add_child(UiFactory.menu_button(Loc.t("SETTING_REPLAY_TUTORIAL"), _on_replay_tutorial_pressed))
 	if OS.is_debug_build():
 		_add_reset(column)
-	column.add_child(UiFactory.scene_button("Back", Constants.SCENE_MAIN_MENU))
+	column.add_child(UiFactory.scene_button(Loc.t("BACK"), Constants.SCENE_MAIN_MENU))
 
 
-func _add_toggle(parent: Control, key: String, title: String) -> void:
-	var button: Button = UiFactory.menu_button(_toggle_text(key, title), func() -> void: pass)
+func _add_toggle(parent: Control, key: String, title_key: String) -> void:
+	var button: Button = UiFactory.menu_button(_toggle_text(key, title_key), func() -> void: pass)
 	button.pressed.connect(func() -> void:
 		GameState.set_setting(key, not bool(GameState.get_setting(key)))
-		button.text = _toggle_text(key, title)
+		button.text = _toggle_text(key, title_key)
 		EventBus.setting_changed.emit(key, GameState.get_setting(key))
 	)
 	parent.add_child(button)
 
 
-func _toggle_text(key: String, title: String) -> String:
-	return "%s: %s" % [title, "On" if bool(GameState.get_setting(key)) else "Off"]
+func _toggle_text(key: String, title_key: String) -> String:
+	return "%s: %s" % [Loc.t(title_key), Loc.t("SETTING_ON" if bool(GameState.get_setting(key)) else "SETTING_OFF")]
+
+
+# Shows the current language in its own name; a press switches to the next one and rebuilds this screen.
+func _add_language(parent: Control) -> void:
+	var name: String = str(Constants.LOC_LANGUAGE_NAMES.get(Loc.language(), ""))
+	parent.add_child(UiFactory.menu_button("%s: %s" % [Loc.t("SETTING_LANGUAGE"), name], _on_language_pressed))
+
+
+func _on_language_pressed() -> void:
+	var languages: Array[String] = Constants.LOC_LANGUAGES
+	var next: String = languages[(languages.find(Loc.language()) + 1) % languages.size()]
+	GameState.set_setting(Constants.LOC_SETTING_LANGUAGE, next)
+	Loc.apply_language(next)
+	EventBus.language_changed.emit(next)
+	EventBus.setting_changed.emit(Constants.LOC_SETTING_LANGUAGE, next)
+	get_tree().reload_current_scene()
+
+
+# The button text is a sample number in the current digit style.
+func _add_digits(parent: Control) -> void:
+	var button: Button = UiFactory.menu_button(_digits_text(), func() -> void: pass)
+	button.pressed.connect(func() -> void:
+		var mode: String = Constants.LOC_DIGITS_EN if Loc.uses_persian_digits() else Constants.LOC_DIGITS_FA
+		GameState.set_setting(Constants.LOC_SETTING_DIGITS, mode)
+		button.text = _digits_text()
+		EventBus.setting_changed.emit(Constants.LOC_SETTING_DIGITS, mode)
+	)
+	parent.add_child(button)
+
+
+func _digits_text() -> String:
+	return "%s: %s" % [Loc.t("SETTING_DIGITS"), Loc.digits("123")]
 
 
 # Turns the tutorial back on and opens the first level, where it starts again.
@@ -49,7 +83,7 @@ func _on_replay_tutorial_pressed() -> void:
 
 # Two taps: the first arms the button, the second erases coins and stars.
 func _add_reset(parent: Control) -> void:
-	var button: Button = UiFactory.menu_button("Reset progress (debug)", func() -> void: pass)
+	var button: Button = UiFactory.menu_button(Loc.t("SETTING_RESET"), func() -> void: pass)
 	button.pressed.connect(_on_reset_pressed.bind(button))
 	parent.add_child(button)
 
@@ -57,8 +91,8 @@ func _add_reset(parent: Control) -> void:
 func _on_reset_pressed(button: Button) -> void:
 	if not _reset_armed:
 		_reset_armed = true
-		button.text = "Tap again to erase"
+		button.text = Loc.t("SETTING_RESET_CONFIRM")
 		return
 	_reset_armed = false
 	GameState.reset_progress()
-	button.text = "Progress erased"
+	button.text = Loc.t("SETTING_RESET_DONE")

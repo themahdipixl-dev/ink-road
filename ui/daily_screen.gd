@@ -14,27 +14,27 @@ func _ready() -> void:
 	var daily: Dictionary = GameState.get_daily()
 	var today: int = DailyMission.today_index()
 	var week: int = DailyMission.week_start(today)
-	column.add_child(UiFactory.label("Daily mission", Constants.HUD_FONT_SIZE))
-	column.add_child(UiFactory.label(DailyMission.date_key(today), Constants.HUD_GOAL_FONT_SIZE))
+	column.add_child(UiFactory.label(Loc.t("DAILY_TITLE"), Constants.HUD_FONT_SIZE))
+	column.add_child(UiFactory.label(Loc.digits(DailyMission.date_key(today)), Constants.HUD_GOAL_FONT_SIZE))
 	var streak: int = DailyMission.current_streak(daily, today)
 	column.add_child(
-		UiFactory.label("Streak: %d days" % streak, Constants.HUD_GOAL_FONT_SIZE, Constants.COLOR_GOLD)
+		UiFactory.label(Loc.fmt("DAILY_STREAK", [streak]), Constants.HUD_GOAL_FONT_SIZE, Constants.COLOR_GOLD)
 	)
 	column.add_child(UiFactory.label(_status(daily, DailyMission.KIND_DAILY, today), Constants.HUD_GOAL_FONT_SIZE))
 	column.add_child(
-		UiFactory.menu_button("Play daily", func() -> void: _play(DailyMission.daily_level(today)))
+		UiFactory.menu_button(Loc.t("DAILY_PLAY"), func() -> void: _play(DailyMission.daily_level(today)))
 	)
-	column.add_child(UiFactory.label("Weekly map", Constants.HUD_FONT_SIZE))
+	column.add_child(UiFactory.label(Loc.t("WEEKLY_TITLE"), Constants.HUD_FONT_SIZE))
 	column.add_child(UiFactory.label(_status(daily, DailyMission.KIND_WEEKLY, week), Constants.HUD_GOAL_FONT_SIZE))
 	column.add_child(
-		UiFactory.menu_button("Play weekly", func() -> void: _play(DailyMission.weekly_level(week)))
+		UiFactory.menu_button(Loc.t("WEEKLY_PLAY"), func() -> void: _play(DailyMission.weekly_level(week)))
 	)
-	column.add_child(UiFactory.scene_button("Back", Constants.SCENE_MAIN_MENU))
+	column.add_child(UiFactory.scene_button(Loc.t("BACK"), Constants.SCENE_MAIN_MENU))
 
 
 func _status(daily: Dictionary, kind: String, key: int) -> String:
 	if DailyMission.is_done(daily, kind, key):
-		return "Done today" if kind == DailyMission.KIND_DAILY else "Done this week"
+		return Loc.t("DAILY_DONE_TODAY" if kind == DailyMission.KIND_DAILY else "DAILY_DONE_WEEK")
 	var base: int = 0
 	var per_star: int = Constants.WEEKLY_REWARD_PER_STAR
 	if kind == DailyMission.KIND_DAILY:
@@ -42,7 +42,7 @@ func _status(daily: Dictionary, kind: String, key: int) -> String:
 		per_star = Constants.COINS_PER_STAR
 	else:
 		base = DailyMission.reward(kind, 0, 0)
-	return "Reward: %d coins + %d per star" % [base, per_star]
+	return Loc.fmt("DAILY_REWARD", [base, per_star])
 
 
 func _play(level: Dictionary) -> void:

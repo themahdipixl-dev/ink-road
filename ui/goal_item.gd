@@ -15,7 +15,7 @@ func setup(good: String) -> void:
 
 
 func set_progress(current: int, target: int) -> void:
-	_label.text = "%d/%d" % [current, target]
+	_label.text = Loc.digits("%d/%d" % [current, target])
 
 
 func _draw() -> void:

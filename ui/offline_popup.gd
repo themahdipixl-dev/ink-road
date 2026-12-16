@@ -20,12 +20,12 @@ func _ready() -> void:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", Constants.UI_PADDING)
 	panel.add_child(column)
-	column.add_child(UiFactory.label("Your income", Constants.HUD_FONT_SIZE))
+	column.add_child(UiFactory.label(Loc.t("OFFLINE_TITLE"), Constants.HUD_FONT_SIZE))
 	column.add_child(UiFactory.label(
-		"%d coins" % GameState.get_pending_income(), Constants.HUD_FONT_SIZE, Constants.COLOR_GOLD
+		Loc.fmt("COINS_AMOUNT", [GameState.get_pending_income()]), Constants.HUD_FONT_SIZE, Constants.COLOR_GOLD
 	))
-	column.add_child(UiFactory.button("x2 with ad", _collect_doubled))
-	column.add_child(UiFactory.button("Collect", _collect.bind(1)))
+	column.add_child(UiFactory.button(Loc.t("OFFLINE_X2"), _collect_doubled))
+	column.add_child(UiFactory.button(Loc.t("OFFLINE_COLLECT"), _collect.bind(1)))
 
 
 # Mock ad: the reward is granted at once. Stage 15 replaces this with AdService.

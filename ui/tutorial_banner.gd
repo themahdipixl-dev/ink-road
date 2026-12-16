@@ -1,8 +1,8 @@
 class_name TutorialBanner
 extends CanvasLayer
 ## Shows the current tutorial text under the HUD and a Skip button at the bottom.
-## Texts arrive through `EventBus.tutorial_text_changed` (empty text hides it); Skip emits
-## `EventBus.tutorial_skipped`. Must NOT decide steps and must NOT block map touches.
+## Texts arrive as translation keys through `EventBus.tutorial_text_changed` (empty hides it);
+## Skip emits `EventBus.tutorial_skipped`. Must NOT decide steps and must NOT block map touches.
 
 var _panel: PanelContainer
 var _label: Label
@@ -34,7 +34,7 @@ func _ready() -> void:
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(spacer)
-	_skip = UiFactory.button("Skip", func() -> void: EventBus.tutorial_skipped.emit())
+	_skip = UiFactory.button(Loc.t("TUTORIAL_SKIP"), func() -> void: EventBus.tutorial_skipped.emit())
 	_skip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	column.add_child(_skip)
 	_set_shown(false)
@@ -43,9 +43,9 @@ func _ready() -> void:
 	EventBus.level_failed.connect(func(_id: int, _reason: String) -> void: _set_shown(false))
 
 
-func _on_text_changed(text: String) -> void:
-	_label.text = text
-	_set_shown(not text.is_empty())
+func _on_text_changed(text_key: String) -> void:
+	_label.text = "" if text_key.is_empty() else Loc.t(text_key)
+	_set_shown(not text_key.is_empty())
 
 
 func _set_shown(shown: bool) -> void:
