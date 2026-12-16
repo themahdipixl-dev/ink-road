@@ -10,16 +10,18 @@ Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the need
 |---|---|
 | Colors, sizes, names, tuning numbers | `core/constants.gd` |
 | Signals | `autoload/event_bus.gd` |
-| Coins, stars, level progress, unlock, settings values | `autoload/game_state.gd` |
-| Save format, load/write | `autoload/save_service.gd` |
+| Coins, stars, level progress, unlock, settings values, debug reset | `autoload/game_state.gd` |
+| Save load/write, backup, corrupt-file recovery | `autoload/save_service.gd` |
+| Save version upgrades, sanitizing loaded values | `core/save_migration.gd` |
+| Coin reward rules for a finished level | `core/reward_calc.gd` |
 | Sound, music | `autoload/audio_service.gd` |
 | Event logging | `autoload/analytics.gd` |
 | Scene change, fade, back button, global theme | `autoload/scene_manager.gd` |
-| Save persistence test | `tools/test_save.gd`, `tools/test_save.tscn` |
+| Save robustness and reward test | `tools/test_save.gd`, `tools/test_save.tscn` |
 | Boot screen | `ui/boot.gd`, `scenes/boot.tscn` |
 | Main menu | `ui/main_menu.gd`, `scenes/main_menu.tscn` |
 | Level select grid | `ui/level_select.gd`, `ui/level_button.gd`, `scenes/level_select.tscn` |
-| Settings screen | `ui/settings.gd`, `scenes/settings.tscn` |
+| Settings screen (toggles, debug reset) | `ui/settings.gd`, `scenes/settings.tscn` |
 | UI theme in code | `ui/theme_builder.gd` |
 | Game scene root, wiring | `core/game.gd`, `scenes/game.tscn` |
 | Level loading and validation | `core/level_loader.gd` |
@@ -72,7 +74,7 @@ Branch `stage-N`, one-line English commits (`stage 3: road building`), PR to `ma
 `.godot/`, `*.import`, `*.uid`, binaries in `fonts/`, `audio/`; large `.tscn` files.
 
 ## Test
-`godot --headless --path . --import` (once), then `godot --headless --path . --quit`. Save: `godot --headless --path . res://tools/test_save.tscn`. Roads: `godot --headless --path . res://tools/test_roads.tscn`. Caravans: `godot --headless --path . res://tools/test_caravan.tscn`. Economy: `godot --headless --path . res://tools/test_economy.tscn`. Level: `godot --headless --path . res://tools/test_level.tscn`. Levels: `godot --headless --fixed-fps 30 --path . res://tools/test_levels.tscn`. Play level N: `godot --path . res://scenes/game.tscn -- --level=N`. Map: run `res://scenes/game.tscn` (F6 in the editor). Full flow: run the project (boot -> menu). Tests print one line: `TEST PASS: x` / `TEST FAIL: x - reason`.
+`godot --headless --path . --import` (once), then `godot --headless --path . --quit`. Save and rewards: `godot --headless --path . res://tools/test_save.tscn`. Roads: `godot --headless --path . res://tools/test_roads.tscn`. Caravans: `godot --headless --path . res://tools/test_caravan.tscn`. Economy: `godot --headless --path . res://tools/test_economy.tscn`. Level: `godot --headless --path . res://tools/test_level.tscn`. Levels: `godot --headless --fixed-fps 30 --path . res://tools/test_levels.tscn`. Play level N: `godot --path . res://scenes/game.tscn -- --level=N`. Map: run `res://scenes/game.tscn` (F6 in the editor). Full flow: run the project (boot -> menu). Tests print one line: `TEST PASS: x` / `TEST FAIL: x - reason`.
 
 ## Final reply (short, max about 15 lines)
 Files, manual test steps, then in Persian:

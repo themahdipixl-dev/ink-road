@@ -44,9 +44,9 @@ Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEv
 - `goods_delivered` is emitted per delivery; `order_progress(good, current, target)` holds totals over all consumers for that good.
 
 ## Level classes (stage 6)
-- `LevelRunner` (Node): `setup(level, reach)`, `time_left`, `is_over`, `count_stars(...)` (static). Goals come from `goals.deliver`, counted over all consumers. Grants coins with `GameState.add_coins`, puts `{budget_left, time_left, coins}` in `stats`, then pauses the tree.
-- `ReachCheck.is_goal_unreachable(goals, delivered, budget)`: true only if budget plus refunds cannot connect an unmet goal (lower bound) and all caravans are idle and empty.
+- `LevelRunner` (Node): `setup(level, reach)`, `time_left`, `is_over`, `count_stars(...)` (static). Goals come from `goals.deliver`, counted over all consumers. On a win it reads the old stars, grants `RewardCalc.level_reward(old_stars, stars)` with `GameState.add_coins`, puts `{budget_left, time_left, coins}` in `stats`, then pauses the tree.
 - `Hud`, `ResultPopup` (CanvasLayer, process always). `game.gd` handles `pause_requested` and `restart_requested`.
+- `ReachCheck.is_goal_unreachable(goals, delivered, budget)`: true only if budget plus refunds cannot connect an unmet goal (lower bound) and all caravans are idle and empty.
 
 ## Level loading (stage 7)
 - `LevelLoader` (static): `load_level(path) -> Dictionary` ({} + `push_error` per problem), `validate(level) -> Array[String]`, `level_path(id)`, `start_path()`, `requested_path` (set it to choose the level).
@@ -62,6 +62,13 @@ Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEv
 - `SceneManager` sets `root.theme = ThemeBuilder.build()` (Button and Label styles).
 - `GameState`: `is_level_unlocked(id)` (level `START_LEVEL` always, else the previous level completed), `get_setting(key) -> Variant`, `set_setting(key, value)` (keys `sfx`, `music`, `haptics`, `language`; saved at once).
 - `UiFactory.menu_button(text, on_pressed)`, `UiFactory.scene_button(text, scene_path)`. `LevelButton.setup(level_id, stars, unlocked, on_press)`.
+
+## Coins and robust save (stage 9)
+- `RewardCalc.level_reward(old_stars, new_stars) -> int` (static, pure): first win = `new_stars x COINS_PER_STAR + COINS_LEVEL_BONUS`; more stars than before = `(new - old) x COINS_PER_STAR`; no improvement = `COINS_REPLAY` (5); no stars = 0. `LevelRunner` reads the old stars before `level_completed` makes `GameState` store the new ones.
+- `SaveService.load_data(path)` never fails: valid main file, else the `.bak` copy (the corrupt main is kept as `.corrupt`), else defaults. Then `SaveMigration.migrate` and `SaveMigration.sanitize`.
+- `SaveService.save_data(data, path)`: writes `.tmp`, copies the previous valid save to `.bak`, renames `.tmp` over the main file. `delete_files(path)` removes main, `.bak`, `.tmp`, `.corrupt`.
+- `SaveMigration.migrate(data)`: runs one `_upgrade_step` per version from the stored version (missing = 0) to `SAVE_VERSION`; a newer version loads as is. `sanitize(data)`: coins clamped to `0..SAVE_MAX_COINS`, `level_stars` keeps only integer keys with 1-3 stars, `total_stars` recomputed. To change the save format: bump `Constants.SAVE_VERSION`, add a `match` case in `_upgrade_step`, add a test in `tools/test_save.gd`.
+- `GameState.reset_progress()` (debug only, called from Settings when `OS.is_debug_build()`): erases coins, stars and all save files, keeps settings, emits `coins_changed` and `stars_changed`.
 
 ## EventBus signals
 ```gdscript
@@ -88,10 +95,10 @@ signal scene_change_requested(scene_path: String)
 ```
 
 ## Autoload API (load order as listed)
-- `SaveService`: `load_data(path) -> Dictionary`, `save_data(data, path) -> bool`, `default_data()`.
+- `SaveService`: `load_data(path) -> Dictionary`, `save_data(data, path) -> bool`, `delete_files(path)`, `default_data()`.
 - `Analytics`: `log_event(event_name, params)`.
 - `AudioService`: `play_sfx(name)`, `play_music(name)`.
-- `GameState`: `coins`, `total_stars`, `add_coins(n)`, `spend_coins(n) -> bool`, `get_level_stars(id)`, `is_level_completed(id)`, `is_level_unlocked(id)`, `set_level_stars(id, stars)`, `get_setting(key)`, `set_setting(key, value)`. Records stars on `level_completed`.
+- `GameState`: `coins`, `total_stars`, `add_coins(n)`, `spend_coins(n) -> bool`, `get_level_stars(id)`, `is_level_completed(id)`, `is_level_unlocked(id)`, `set_level_stars(id, stars)`, `get_setting(key)`, `set_setting(key, value)`, `reset_progress()`. Records stars on `level_completed`.
 - `SceneManager`: no public API; reacts to `scene_change_requested` and the back button.
 
 ## Level JSON (`data/levels/level_001.json`)
@@ -109,7 +116,7 @@ signal scene_change_requested(scene_path: String)
 ```
 `caravan_count` is optional (default 1). Positions are in 1080x1920 space. 1 star: goal done. 2: also budget left >= `two_budget_left`. 3: 2 stars and time left >= `three_time_left`.
 
-## Save (`user://save.json`)
+## Save (`user://save.json`, plus `.bak`, `.tmp`, `.corrupt`)
 ```json
 {"version":1,"coins":0,"total_stars":0,"level_stars":{"1":3},
  "owned_posts":["post_1"],"upgrades":{"speed":0,"capacity":0,"road_discount":0},
@@ -119,7 +126,7 @@ signal scene_change_requested(scene_path: String)
 ```
 
 ## Economy (initial)
-- 1 star = 10 coins; completion bonus 20 coins.
+- 1 star = 10 coins; completion bonus 20 coins (first win only; replay rules: see stage 9 above).
 - First trading post: 200 coins, 1 coin/s, offline cap 8h.
 - Upgrades: 5 levels, each price x1.8 the previous.
 - Meta: permanent coins, trading posts, upgrades (speed, capacity, road discount), daily mission, weekly map, simple season pass.

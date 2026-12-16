@@ -11,7 +11,7 @@
 | 6 | Goals, win/lose, HUD | done, needs device test | 2026-12-16 |
 | 7 | Level JSON + 10 levels | done, needs device test | 2026-12-16 |
 | 8 | Menus, scene flow | done, not run (no test requested) | 2026-12-16 |
-| 9 | Coins, full save | todo | |
+| 9 | Coins, full save | done, headless tests pass | 2026-12-16 |
 | 10 | Meta layer, offline income | todo | |
 | 11 | Daily mission, generator | todo | |
 | 12 | Juice | todo | |
@@ -32,3 +32,4 @@
 - Stage 6: branch `stage-6` + PR. All 5 tests pass headless on 4.8. `ui/budget_label.gd` removed. HUD/popup text is temporary English (stage 14). Next and Menu are disabled until stage 8. Coins are granted on every win, replays included (stage 9 decides). The test map saves stars under level id 0. Test: `tools/test_level.tscn`.
 - Stage 7: branch `stage-7` + PR. `LevelLoader` + `goods.json` + 10 levels; all pass `tools/test_levels.tscn` with 3 stars. Start level is `Constants.START_LEVEL` or `-- --level=N` until the stage 8 menus. Preset roads are free (cost 0) and permanent. Star thresholds allow about 20 s or more for drawing roads; tune after device play.
 - Stage 8: committed straight to `main` (user request); no test run was requested, so nothing was executed. Main scene is still `boot.tscn` (0.8 s) -> main menu. New autoload `SceneManager`. 9 new files (over the ~8 guideline: three screens each need a `.tscn`). Settings toggles only store values; audio/haptics read them in later stages. Menu texts are temporary English (stage 14); no font file yet, theme uses the engine default font. Escape acts like Android back (main menu quits). The HUD has no menu button; back leaves a level for level select. Raise `Constants.LEVEL_COUNT` when levels are added.
+- Stage 9: branch `stage-9` + PR. All 6 headless tests pass on 4.8, plus a one-off check of `reset_progress` and the settings scene. Coin rule (`RewardCalc`): first win = stars x 10 + 20; later win with more stars = new stars x 10; replay without improvement = 5 (`COINS_REPLAY`). Save: backup `.bak` of the last valid save, corrupt main falls back to the backup and is kept as `.corrupt`; `SaveMigration` upgrades by version and sanitizes values. Debug-only (`OS.is_debug_build()`) two-tap reset button in Settings keeps the settings. `tools/test_save.tscn` now uses a temp file only (no more "run twice"). The main menu already showed coins; it reads them on open, so no live update is needed yet.
