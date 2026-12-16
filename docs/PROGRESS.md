@@ -7,7 +7,7 @@
 | 2 | Map drawing, camera | done | 2026-12-15 |
 | 3 | Road building | done, needs device test | 2026-12-16 |
 | 4 | Caravans, pathfinding | done, needs device test | 2026-12-16 |
-| 5 | Production, orders, delivery | todo | |
+| 5 | Production, orders, delivery | done, needs device test | 2026-12-16 |
 | 6 | Goals, win/lose, HUD | todo | |
 | 7 | Level JSON + 10 levels | todo | |
 | 8 | Menus, scene flow | todo | |
@@ -28,3 +28,4 @@
 - Stage 2: committed straight to `main` (user request). Headless Godot 4.8 run has no errors; camera pan, pan-blocked-on-city, wheel zoom clamp and pinch checked with simulated input. `game.gd` parses `test_map.json` itself; stage 7 moves this into `level_loader.gd`. The main scene is still `boot.tscn`: run `scenes/game.tscn` with F6. Consumer icons fit up to 2 goods per city.
 - Stage 3: committed straight to `main` (user request). Cost is `ceil(length x road_cost_per_unit)`, refund rounds down. `preset_roads` is not loaded yet (stage 7). `ui/budget_label.gd` is temporary until the stage 6 HUD. Test: `tools/test_roads.tscn`.
 - Stage 4: committed straight to `main` (user request). `core/test_shuttle.gd` is temporary (route `test_route` in `test_map.json`); stage 5 dispatch replaces it. Removing the road a caravan is on sends it back to the last node. Test: `tools/test_caravan.tscn`.
+- Stage 5: committed straight to `main` (user request). `core/test_shuttle.gd` removed; `test_caravan` now tests `Caravan` directly. Level JSON got optional `caravan_count` (test map uses 2). Consumers show `delivered/needed` per good under the city. Known limit: a loaded caravan whose consumer became unreachable waits instead of picking another consumer. Test: `tools/test_economy.tscn`.

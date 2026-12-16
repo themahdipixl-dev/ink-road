@@ -36,6 +36,13 @@ Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEv
 - `MapGraph.get_neighbors(node_id) -> Array[String]`.
 - Caravan speed is design px per second.
 
+## Economy classes (stage 5)
+- `OutputQueue` (RefCounted): `setup(good, rate, capacity)`, `tick(delta)`, `stock`, `available()`, `reserve(n)`, `release(n)`, `take_reserved(n) -> int`. Capacity is `Constants.PRODUCER_QUEUE_CAPACITY`; a full queue stops producing.
+- `OrderBook` (RefCounted): `add_consumer(id, demand)`, `get_consumer_ids()`, `get_target/get_delivered(id, good)`, `open_amount(id, good)` (target - delivered - reserved), `reserve/release/deliver(id, good, n)`, `total_target/total_delivered(good)`.
+- `Dispatcher` (Node): `setup(graph, cities, capacity, speed, count)`, `orders`, `caravans`, `get_stock(producer_id)`. Caravans start at the first producer. Free caravan: nearest producer (by road length) with a full load ready (`min(capacity, open need, queue cap)`) -> nearest consumer that needs that good; both legs need a path. One good per trip. Roads cut before pickup cancel the job; a loaded caravan keeps retrying its consumer.
+- `City`: `rate` (producer), `delivered` (consumer, updated from `goods_delivered`, drawn as `delivered/needed` under the city).
+- `goods_delivered` is emitted per delivery; `order_progress(good, current, target)` holds totals over all consumers for that good.
+
 ## EventBus signals
 ```gdscript
 signal level_started(level_id: int)
@@ -71,10 +78,11 @@ signal scene_change_requested(scene_path: String)
   {"id":"b","type":"consumer","pos":[800,1300],"demand":{"silk":10}},
   {"id":"j1","type":"junction","pos":[500,900]}],
  "preset_roads":[["a","j1"]],
+ "caravan_count":1,
  "goals":{"deliver":{"silk":10}},
  "stars":{"two_budget_left":50,"three_time_left":40}}
 ```
-Positions are in 1080x1920 space. 1 star: goal done. 2: also budget left >= `two_budget_left`. 3: 2 stars and time left >= `three_time_left`.
+`caravan_count` is optional (default 1). Positions are in 1080x1920 space. 1 star: goal done. 2: also budget left >= `two_budget_left`. 3: 2 stars and time left >= `three_time_left`.
 
 ## Save (`user://save.json`)
 ```json
