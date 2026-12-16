@@ -59,8 +59,8 @@ Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEv
 - Change scene only with `EventBus.scene_change_requested(path)`. `SceneManager` (autoload, after GameState) fades out (`FADE_SEC`), unpauses the tree, calls `change_scene_to_file`, fades in. Requests during a change are ignored.
 - Start a level: set `LevelLoader.requested_path = LevelLoader.level_path(id)`, then request `Constants.SCENE_GAME`. Result popup Next does this for `level_id + 1` while `<= Constants.LEVEL_COUNT`; Menu goes to level select.
 - Back: Android back (`NOTIFICATION_WM_GO_BACK_REQUEST`, project `quit_on_go_back=false`) and `ui_cancel` use `Constants.BACK_TARGETS` (game -> level select, level select/settings -> main menu); the main menu quits; boot ignores it.
-- `SceneManager` sets `root.theme = ThemeBuilder.build()` (Button and Label styles).
-- `GameState`: `is_level_unlocked(id)` (level `START_LEVEL` always, else the previous level completed), `get_setting(key) -> Variant`, `set_setting(key, value)` (keys `sfx`, `music`, `haptics`, `language`, `tutorial`; saved at once).
+- `SceneManager` sets `root.theme = ThemeBuilder.build()` (Button and Label styles, default font) after `Loc.apply_language` (stage 14).
+- `GameState`: `is_level_unlocked(id)` (level `START_LEVEL` always, else the previous level completed), `get_setting(key) -> Variant`, `set_setting(key, value)` (keys `sfx`, `music`, `haptics`, `language`, `tutorial`, `digits`; saved at once).
 - `UiFactory.menu_button(text, on_pressed)`, `UiFactory.scene_button(text, scene_path)`. `LevelButton.setup(level_id, stars, unlocked, on_press)`.
 
 ## Coins and robust save (stage 9)
@@ -103,12 +103,22 @@ Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEv
 - Android export (stage 17) needs the VIBRATE permission for haptics.
 
 ## Tutorial (stage 13)
-- `data/tutorial.json`: `tuning` (hand animation numbers and phase fractions, banner font size and layer, `step_default_sec`) and `levels: {"1": [step, ...], "2": [...], "3": [...]}`. A step: `text` (temporary English until stage 14), optional `hand` (`{kind: "tap", at: city_id}` or `{kind: "drag", from: city_id, to: city_id}`), `advance` (`road_built` | `goods_delivered` | `timer`), optional `seconds` for `timer`. A level with no entry has no tutorial; city ids that do not exist hide the hand.
+- `data/tutorial.json`: `tuning` (hand animation numbers and phase fractions, banner font size and layer, `step_default_sec`) and `levels: {"1": [step, ...], "2": [...], "3": [...]}`. A step: `text` (a translation key, stage 14), optional `hand` (`{kind: "tap", at: city_id}` or `{kind: "drag", from: city_id, to: city_id}`), `advance` (`road_built` | `goods_delivered` | `timer`), optional `seconds` for `timer`. A level with no entry has no tutorial; city ids that do not exist hide the hand.
 - `TutorialConfig` (static, cached): `steps_for(level_id) -> Array`, `last_level() -> int`, `tuning(key) -> float`, and the static flag `replay` (show the tutorial even on completed levels).
-- `Tutorial` (Node, created by `game.gd` after the level is built): `setup(level_id, cities)`. Active only when the level has steps, the `tutorial` setting is on, and the level is not completed (or `TutorialConfig.replay`). Shows one step at a time through `tutorial_text_changed`; advances on `road_built` / `goods_delivered` (any road or delivery) or a timer; stops on `level_completed`, `level_failed` and skip. Completing the last tutorial level (3) or skipping sets the setting `tutorial` to false and clears `replay`. Restart or retry restarts the steps of that level. Logs `tutorial_started`, `tutorial_skipped {level, step}`, `tutorial_completed`.
+- `Tutorial` (Node, created by `game.gd` after the level is built): `setup(level_id, cities)`. Active only when the level has steps, the `tutorial` setting is on, and the level is not completed (or `TutorialConfig.replay`). Shows one step at a time through `tutorial_text_changed` (payload: the step's text key; `TutorialBanner` translates it); advances on `road_built` / `goods_delivered` (any road or delivery) or a timer; stops on `level_completed`, `level_failed` and skip. Completing the last tutorial level (3) or skipping sets the setting `tutorial` to false and clears `replay`. Restart or retry restarts the steps of that level. Logs `tutorial_started`, `tutorial_skipped {level, step}`, `tutorial_completed`.
 - `TutorialHand` (Node2D, world space, z-index from tuning): `show_tap(at)`, `show_drag(from, to)`, `hide_hand()`. `TutorialBanner` (CanvasLayer, layer from tuning): shows the text under the HUD (`HUD_HEIGHT` top margin) and a Skip button at the bottom; ignores mouse except the button; hides on level end.
 - Settings screen: "Replay tutorial" sets the `tutorial` setting, `TutorialConfig.replay = true`, `requested_path` = level `START_LEVEL`, and opens the game scene.
 - Setting `tutorial` (bool, default true) lives in `settings`; no save version bump (the defaults merge adds it).
+
+## Localization (stage 14)
+- `translations/strings.csv`: header `keys,en,fa`, one key per row (quote fields that contain commas). `strings.csv.import` uses the `keep` importer: Godot does not convert the file and exports it as is. Add a language = add a column and the code to `Constants.LOC_LANGUAGES` / `LOC_LANGUAGE_NAMES`.
+- `Loc` (static, `core/loc.gd`): `load_translations()` (once, lazy; registers one `Translation` per column), `apply_language(code)` (sets the TranslationServer locale; unknown code = `LOC_DEFAULT_LANGUAGE` `fa`), `language()`, `is_rtl()`, `t(key)` (key itself when missing), `t_or(key, fallback)`, `fmt(key, args)` (`t(key) % args`, then digits), `num(int)`, `digits(text)`, `uses_persian_digits()`, `font()`.
+- Text direction: the locale decides. For `fa` Godot mirrors containers (HBox order, grid columns) and shapes text right-to-left on its own; no per-screen code. Map screens with absolute positions (trading post map, game map) are not mirrored.
+- Language switch (Settings): stores `language`, `Loc.apply_language`, emits `language_changed` and `setting_changed`, reloads the Settings scene. Every screen builds its text in `_ready()`, so a screen opened afterwards is already in the new language. `SceneManager._ready` applies the saved language before the first scene.
+- Digits: setting `digits` (`"fa"` | `"en"`); absent = Persian digits when the language is `fa`. Every number shown to the player goes through `Loc.num/digits/fmt` (also in `draw_string` nodes: city counts, caravan load, road cost, coin pop). Dates stay Gregorian.
+- Keys: UI strings are named by screen (`MENU_*`, `RESULT_*`, `DAILY_*`, `SETTING_*`, `POSTS_*`, `UPGRADES_*`, `OFFLINE_*`, `TUT_<level>_<step>`). Posts and upgrades look up `POST_<n>` (post id upper-cased), `UPGRADE_<KEY>` and `UPGRADE_<KEY>_EFFECT`, falling back to the `name` / `effect` in their JSON.
+- Font: `Loc.font()` loads `res://fonts/Vazirmatn-Regular.ttf` if present, else a `SystemFont` (`Constants.LOC_FONT_FALLBACKS`). `ThemeBuilder.build` sets it as the theme default font and as `ThemeDB.fallback_font`. Get the file with `sh tools/fetch_font.sh` (SIL OFL; keep `fonts/OFL-Vazirmatn.txt`).
+- Export (stage 17): `strings.csv` ships through the `keep` importer; JSON data files still need the non-resource export filter (`*.json`).
 
 ## EventBus signals
 ```gdscript
@@ -136,7 +146,7 @@ signal offline_income_ready(amount: int)
 signal post_purchased(post_id: String)
 signal upgrade_purchased(key: String, level: int)
 signal setting_changed(key: String, value: Variant)
-signal tutorial_text_changed(text: String) # empty text hides the banner
+signal tutorial_text_changed(text: String) # translation key; empty hides the banner
 signal tutorial_skipped
 ```
 
@@ -145,7 +155,7 @@ signal tutorial_skipped
 - `Analytics`: `log_event(event_name, params)`.
 - `AudioService`: `play_sfx(name)`, `play_music(track)` (see Juice, stage 12).
 - `GameState`: `coins`, `total_stars`, `add_coins(n)`, `spend_coins(n) -> bool`, `get_level_stars(id)`, `is_level_completed(id)`, `is_level_unlocked(id)`, `set_level_stars(id, stars)`, `get_setting(key)`, `set_setting(key, value)`, `get_daily()`, `claim_special(special, stars)`, `reset_progress()`. Records stars on `level_completed` (not for negative ids).
-- `SceneManager`: no public API; reacts to `scene_change_requested` and the back button.
+- `SceneManager`: no public API; reacts to `scene_change_requested` and the back button; applies the saved language and the theme at startup.
 
 ## Level JSON (`data/levels/level_001.json`)
 ```json
@@ -170,6 +180,7 @@ signal tutorial_skipped
  "settings":{"language":"fa","sfx":true,"music":true,"haptics":true,"tutorial":true},
  "ads_removed":false,"daily":{"last_date":"","streak":0,"weekly_week":""},"analytics_id":""}
 ```
+Optional `settings.digits` (`"fa"` | `"en"`, stage 14) is added when the player picks a digit style; no version bump.
 
 ## Economy (initial)
 - 1 star = 10 coins; completion bonus 20 coins (first win only; replay rules: see stage 9 above).
