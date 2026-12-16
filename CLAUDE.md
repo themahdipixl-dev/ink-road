@@ -28,13 +28,15 @@ Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the need
 | Tutorial flow (start rule, step advance, skip, finish) | `core/tutorial.gd` |
 | Tutorial finger animation (tap, drag) | `core/tutorial_hand.gd` |
 | Tutorial text banner and Skip button | `ui/tutorial_banner.gd` |
+| Texts (every visible string), translations en/fa | `translations/strings.csv` |
+| Language, `Loc.t/fmt/num/digits`, UI font, text direction | `core/loc.gd`, `tools/fetch_font.sh` (font download) |
 | Event logging | `autoload/analytics.gd` |
-| Scene change, fade, back button, global theme | `autoload/scene_manager.gd` |
+| Scene change, fade, back button, global theme, startup language | `autoload/scene_manager.gd` |
 | Save robustness and reward test | `tools/test_save.gd`, `tools/test_save.tscn` |
 | Boot screen | `ui/boot.gd`, `scenes/boot.tscn` |
 | Main menu | `ui/main_menu.gd`, `scenes/main_menu.tscn` |
 | Level select grid | `ui/level_select.gd`, `ui/level_button.gd`, `scenes/level_select.tscn` |
-| Settings screen (toggles, replay tutorial, debug reset) | `ui/settings.gd`, `scenes/settings.tscn` |
+| Settings screen (toggles, language, digits, replay tutorial, debug reset) | `ui/settings.gd`, `scenes/settings.tscn` |
 | Daily mission / weekly map screen | `ui/daily_screen.gd`, `scenes/daily.tscn` |
 | UI theme in code | `ui/theme_builder.gd` |
 | Game scene root, wiring | `core/game.gd`, `scenes/game.tscn` |
@@ -76,6 +78,7 @@ Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the need
 - Static typing, snake_case, one job per file, about 8KB max. One `class_name` per non-autoload class file.
 - Each script starts with `##`: what it does and must NOT do.
 - No magic numbers: `core/constants.gd` or JSON. Data lives in JSON, not code.
+- Every visible string is a key in `translations/strings.csv` (en, fa): use `Loc.t/fmt`, and `Loc.num/digits` for numbers shown to the player. No hard-coded UI text.
 - Build nodes in code (`_ready()`, `_draw()`); if a `.tscn` is needed, keep it minimal.
 - UI and logic talk only through `EventBus` signals.
 - Pointer input: touch events only (mouse is emulated as touch), see `docs/REGISTRY.md`.
@@ -105,5 +108,5 @@ Files, manual test steps, then in Persian:
 - API/سیگنال/ساختار داده‌ی جدید:
 - تغییر در Registry:
 - مشکلات شناخته‌شده:
-- مرحله‌ی بعد پیشنهادی:
+- مرحله‌ی بعدی پیشنهادی:
 ```
