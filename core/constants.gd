@@ -40,3 +40,19 @@ const CAMERA_ZOOM_MAX: float = 2.5
 const CAMERA_WHEEL_STEP: float = 1.1
 const CAMERA_PAN_MARGIN: float = 300.0
 const CAMERA_MIN_PINCH_DISTANCE: float = 10.0
+
+# Roads (design space px unless noted)
+const ROAD_WIDTH: float = 14.0
+const ROAD_DASH_LENGTH: float = 28.0
+const ROAD_MIN_LENGTH: float = 120.0
+const ROAD_REFUND_RATIO: float = 0.5
+const ROAD_TOUCH_DISTANCE: float = 48.0
+const ROAD_LONG_PRESS_SEC: float = 0.6
+const ROAD_LONG_PRESS_SLOP: float = 24.0  # screen px
+const ROAD_COST_FONT_SIZE: int = 48
+const ROAD_COST_WIDTH: float = 200.0
+const ROAD_COST_OFFSET: Vector2 = Vector2(-100.0, -90.0)
+
+# Budget label (screen space)
+const BUDGET_LABEL_POSITION: Vector2 = Vector2(48.0, 48.0)
+const BUDGET_FONT_SIZE: int = 72

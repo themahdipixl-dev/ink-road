@@ -25,6 +25,11 @@ Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEv
 - `MapCamera` (Camera2D): one-finger pan, pinch/wheel zoom 0.5-2.5, `is_pan_blocked: Callable(world_pos) -> bool`, `screen_to_world(pos)`.
 - Test map: `data/levels/test_map.json` (same node format as level JSON).
 
+## Road classes (stage 3)
+- `RoadBuilder` (Node2D): `setup(camera, budget, cost_per_unit)`, `register_city(city)`, `budget`, `graph`, `get_cost(a, b)`, `can_build(a, b)`, `try_build(a, b) -> bool`, `remove_road(id)`.
+- `MapGraph`: `add_node`, `get_node_position`, `get_length`, `has_edge`, `add_edge`, `get_edge(id) -> {a, b, cost}`, `remove_edge`, `find_edge_near(point, max_distance) -> int`.
+- Road ids start at 1. Cost = `ceil(length x road_cost_per_unit)`, refund = `floor(cost x 0.5)`.
+
 ## EventBus signals
 ```gdscript
 signal level_started(level_id: int)

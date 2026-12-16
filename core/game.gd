@@ -1,6 +1,6 @@
 extends Node2D
-## Game scene root: builds the cities of a fixed test map and wires the camera.
-## Must NOT hold roads, caravans or economy (later stages).
+## Game scene root: builds a fixed test map and wires camera, roads and budget label.
+## Must NOT hold road rules, caravans or economy.
 
 const TEST_MAP_PATH: String = "res://data/levels/test_map.json"
 
@@ -13,11 +13,17 @@ func _ready() -> void:
 	add_child(_camera)
 	_camera.position = Vector2(Constants.BASE_SIZE) * 0.5
 	_camera.is_pan_blocked = _is_over_city
-	for node_data in _load_nodes():
+	add_child(BudgetLabel.new())
+	var map: Dictionary = _load_map()
+	var roads := RoadBuilder.new()
+	add_child(roads)
+	roads.setup(_camera, int(map.get("budget", 0)), float(map.get("road_cost_per_unit", 0.0)))
+	for node_data in map.get("nodes", []):
 		var city := City.new()
 		add_child(city)
 		city.setup(node_data)
 		_cities.append(city)
+		roads.register_city(city)
 
 
 func _is_over_city(world_pos: Vector2) -> bool:
@@ -27,9 +33,9 @@ func _is_over_city(world_pos: Vector2) -> bool:
 	return false
 
 
-func _load_nodes() -> Array:
+func _load_map() -> Dictionary:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(TEST_MAP_PATH))
 	if typeof(parsed) != TYPE_DICTIONARY or not (parsed as Dictionary).has("nodes"):
 		push_error("Invalid map file: %s" % TEST_MAP_PATH)
-		return []
-	return (parsed as Dictionary)["nodes"]
+		return {}
+	return parsed

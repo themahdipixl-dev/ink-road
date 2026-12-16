@@ -5,7 +5,7 @@
 | 0 | Project setup | done, needs local run test | 2026-12-15 |
 | 1 | Base autoloads | done | 2026-12-15 |
 | 2 | Map drawing, camera | done | 2026-12-15 |
-| 3 | Road building | todo | |
+| 3 | Road building | done, needs device test | 2026-12-16 |
 | 4 | Caravans, pathfinding | todo | |
 | 5 | Production, orders, delivery | todo | |
 | 6 | Goals, win/lose, HUD | todo | |
@@ -26,3 +26,4 @@
 - Stage 0: Godot 4.8 stable (released 2026-12-10). Godot creates `*.uid` files on first open; commit them.
 - Stage 1: tested headless on Godot 4.8 (Linux). A corrupt save loads as defaults and is overwritten on the next change; backup and migration belong to stage 9.
 - Stage 2: committed straight to `main` (user request). Headless Godot 4.8 run has no errors; camera pan, pan-blocked-on-city, wheel zoom clamp and pinch checked with simulated input. `game.gd` parses `test_map.json` itself; stage 7 moves this into `level_loader.gd`. The main scene is still `boot.tscn`: run `scenes/game.tscn` with F6. Consumer icons fit up to 2 goods per city.
+- Stage 3: committed straight to `main` (user request). Cost is `ceil(length x road_cost_per_unit)`, refund rounds down. `preset_roads` is not loaded yet (stage 7). `ui/budget_label.gd` is temporary until the stage 6 HUD. Test: `tools/test_roads.tscn`.
