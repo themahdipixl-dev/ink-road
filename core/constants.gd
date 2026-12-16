@@ -32,6 +32,12 @@ const STAR_POINTS: int = 5
 const STAR_INNER_RATIO: float = 0.45
 const CITY_COUNT_FONT_SIZE: int = 40
 const CITY_COUNT_OFFSET: float = 56.0
+const CITY_PROGRESS_ROW_HEIGHT: float = 52.0
+const CITY_PROGRESS_ICON_X: float = -70.0
+const CITY_PROGRESS_ICON_RADIUS: float = 16.0
+const CITY_PROGRESS_ICON_RISE: float = 14.0
+const CITY_PROGRESS_TEXT_X: float = -44.0
+const CITY_PROGRESS_TEXT_WIDTH: float = 160.0
 const JUNCTION_DOT_RADIUS: float = 12.0
 
 # Camera
@@ -56,6 +62,11 @@ const ROAD_COST_OFFSET: Vector2 = Vector2(-100.0, -90.0)
 # Caravans
 const CARAVAN_SIZE: float = 56.0
 const CARAVAN_FONT_SIZE: int = 36
+
+# Economy
+const PRODUCER_QUEUE_CAPACITY: int = 12
+const CARAVAN_COUNT_DEFAULT: int = 1
+const DISPATCH_INTERVAL_SEC: float = 0.25
 
 # Budget label (screen space)
 const BUDGET_LABEL_POSITION: Vector2 = Vector2(48.0, 48.0)

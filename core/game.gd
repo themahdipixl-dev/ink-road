@@ -1,5 +1,5 @@
 extends Node2D
-## Game scene root: builds a fixed test map and wires camera, roads, test caravan and budget label.
+## Game scene root: builds a fixed test map and wires camera, roads, dispatcher and budget label.
 ## Must NOT hold road rules, caravan movement or economy.
 
 const TEST_MAP_PATH: String = "res://data/levels/test_map.json"
@@ -24,18 +24,11 @@ func _ready() -> void:
 		city.setup(node_data)
 		_cities.append(city)
 		roads.register_city(city)
-	_add_test_shuttle(map, roads.graph)
-
-
-func _add_test_shuttle(map: Dictionary, graph: MapGraph) -> void:
-	var route: Array = map.get("test_route", [])
-	if route.size() != 2:
-		return
-	var shuttle := TestShuttle.new()
-	add_child(shuttle)
-	shuttle.setup(
-		graph, route[0], route[1],
-		int(map.get("caravan_capacity", 0)), float(map.get("caravan_speed", 0.0))
+	var dispatcher := Dispatcher.new()
+	add_child(dispatcher)
+	dispatcher.setup(
+		roads.graph, _cities, int(map.get("caravan_capacity", 0)), float(map.get("caravan_speed", 0.0)),
+		int(map.get("caravan_count", Constants.CARAVAN_COUNT_DEFAULT))
 	)
 
 
