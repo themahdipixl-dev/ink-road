@@ -11,7 +11,6 @@ var _last_played: Dictionary = {}  # name -> msec
 var _min_gap_msec: int = 0
 var _music_player: AudioStreamPlayer = AudioStreamPlayer.new()
 var _music_streams: Dictionary = {}  # track -> AudioStreamWAV
-var _music_building: Dictionary = {}  # track -> true
 var _music_track: String = ""
 var _audio: Dictionary = {}
 
@@ -41,19 +40,20 @@ func play_sfx(sfx_name: String) -> void:
 	voice.play()
 
 
-## Starts a looping track (built on a worker thread the first time). An empty name stops music.
+## Starts a looping track. It is built on the main thread the first time (a few milliseconds),
+## because a worker thread is a needless risk on some Android devices. An empty name stops music.
 func play_music(track_name: String) -> void:
 	_music_track = track_name
 	if track_name.is_empty() or _music_streams.has(track_name):
 		_refresh_music()
 		return
 	var spec: Dictionary = (_audio.get("music", {}) as Dictionary).get(track_name, {}) as Dictionary
-	if spec.is_empty() or _music_building.has(track_name):
+	if spec.is_empty():
 		return
-	_music_building[track_name] = true
-	WorkerThreadPool.add_task(_build_music_task.bind(
-		track_name, spec, int(_audio.get("music_rate", 0)), float(_audio.get("chord_fade_sec", 0.0))
-	))
+	_music_streams[track_name] = SfxSynth.build_music(
+		spec, int(_audio.get("music_rate", 0)), float(_audio.get("chord_fade_sec", 0.0))
+	)
+	_refresh_music()
 
 
 func _start() -> void:
@@ -75,17 +75,6 @@ func _build_sfx() -> void:
 			specs[sfx_name], int(_audio.get("sfx_rate", 0)),
 			float(_audio.get("attack_sec", 0.0)), float(_audio.get("release_sec", 0.0))
 		)
-
-
-func _build_music_task(track_name: String, spec: Dictionary, rate: int, fade_sec: float) -> void:
-	var stream: AudioStreamWAV = SfxSynth.build_music(spec, rate, fade_sec)
-	_on_music_built.call_deferred(track_name, stream)
-
-
-func _on_music_built(track_name: String, stream: AudioStreamWAV) -> void:
-	_music_building.erase(track_name)
-	_music_streams[track_name] = stream
-	_refresh_music()
 
 
 func _refresh_music() -> void:
