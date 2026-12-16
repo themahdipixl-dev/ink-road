@@ -36,8 +36,8 @@ func contains_point(world_pos: Vector2) -> bool:
 	return world_pos.distance_to(global_position) <= get_touch_radius()
 
 
-func _parse_type(name: String) -> Type:
-	match name:
+func _parse_type(type_name: String) -> Type:
+	match type_name:
 		"producer":
 			return Type.PRODUCER
 		"consumer":

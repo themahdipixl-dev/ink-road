@@ -114,7 +114,7 @@ func _on_level_completed(level_id: int, _stars: int, _stats: Dictionary) -> void
 		Analytics.log_event("tutorial_completed", {})
 
 
-func _on_level_failed(_level_id: int, _reason: String) -> void:
+func _on_level_failed(_failed_level_id: int, _reason: String) -> void:
 	_stop()
 
 

@@ -44,7 +44,7 @@ func _toggle_pause() -> void:
 
 
 func _on_time_changed(seconds_left: int) -> void:
-	_time.text = Loc.digits("%d:%02d" % [seconds_left / 60, seconds_left % 60])
+	_time.text = Loc.digits("%d:%02d" % [floori(seconds_left / 60.0), seconds_left % 60])
 	var is_low: bool = seconds_left <= Constants.HUD_LOW_TIME_SEC
 	_time.add_theme_color_override("font_color", Constants.COLOR_ERROR if is_low else Constants.COLOR_INK)
 
