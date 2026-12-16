@@ -68,6 +68,27 @@ const PRODUCER_QUEUE_CAPACITY: int = 12
 const CARAVAN_COUNT_DEFAULT: int = 1
 const DISPATCH_INTERVAL_SEC: float = 0.25
 
-# Budget label (screen space)
-const BUDGET_LABEL_POSITION: Vector2 = Vector2(48.0, 48.0)
-const BUDGET_FONT_SIZE: int = 72
+# Level rules
+const LOSE_CHECK_INTERVAL_SEC: float = 1.0
+const UNREACHABLE_COST: int = 1000000000
+const COINS_PER_STAR: int = 10
+const COINS_LEVEL_BONUS: int = 20
+
+# UI (screen space)
+const UI_BORDER_WIDTH: int = 6
+const UI_CORNER_RADIUS: int = 24
+const UI_PADDING: int = 24
+const DISABLED_ALPHA: float = 0.3
+const BUTTON_MIN_SIZE: Vector2 = Vector2(120.0, 120.0)
+const BUTTON_FONT_SIZE: int = 56
+const HUD_MARGIN: int = 32
+const HUD_HEIGHT: float = 240.0
+const HUD_FONT_SIZE: int = 72
+const HUD_LOW_TIME_SEC: int = 15
+const HUD_GOAL_FONT_SIZE: int = 48
+const HUD_GOAL_SIZE: Vector2 = Vector2(220.0, 72.0)
+const HUD_GOAL_TEXT_X: float = 60.0
+const RESULT_PANEL_WIDTH: float = 720.0
+const RESULT_SHADE_ALPHA: float = 0.85
+const RESULT_STAR_RADIUS: float = 80.0
+const RESULT_STAR_SPACING: float = 190.0

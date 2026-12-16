@@ -43,6 +43,11 @@ Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEv
 - `City`: `rate` (producer), `delivered` (consumer, updated from `goods_delivered`, drawn as `delivered/needed` under the city).
 - `goods_delivered` is emitted per delivery; `order_progress(good, current, target)` holds totals over all consumers for that good.
 
+## Level classes (stage 6)
+- `LevelRunner` (Node): `setup(level, reach)`, `time_left`, `is_over`, `count_stars(...)` (static). Goals come from `goals.deliver`, counted over all consumers. Grants coins with `GameState.add_coins`, puts `{budget_left, time_left, coins}` in `stats`, then pauses the tree.
+- `ReachCheck.is_goal_unreachable(goals, delivered, budget)`: true only if budget plus refunds cannot connect an unmet goal (lower bound) and all caravans are idle and empty.
+- `Hud`, `ResultPopup` (CanvasLayer, process always). `game.gd` handles `pause_requested` and `restart_requested`.
+
 ## EventBus signals
 ```gdscript
 signal level_started(level_id: int)
@@ -54,6 +59,10 @@ signal caravan_spawned(caravan_id: int)
 signal caravan_arrived(caravan_id: int)
 signal goods_delivered(node_id: String, good: String, amount: int)
 signal order_progress(good: String, current: int, target: int)
+signal goal_progress(good: String, current: int, target: int)
+signal level_time_changed(seconds_left: int)
+signal pause_requested(paused: bool)
+signal restart_requested
 signal budget_changed(left: int)
 signal coins_changed(total: int)
 signal stars_changed(total: int)

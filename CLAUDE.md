@@ -29,7 +29,12 @@ Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the need
 | Dispatch, loading, delivery | `core/dispatcher.gd` |
 | Caravan test | `tools/test_caravan.gd`, `tools/test_caravan.tscn` |
 | Economy test | `tools/test_economy.gd`, `tools/test_economy.tscn` |
-| Budget number on screen | `ui/budget_label.gd` |
+| Timer, goals, stars, win/lose | `core/level_runner.gd` |
+| Out-of-budget lose check | `core/reach_check.gd` |
+| HUD, goal entry | `ui/hud.gd`, `ui/goal_item.gd` |
+| Win/lose popup, stars | `ui/result_popup.gd`, `ui/star_row.gd` |
+| Shared button/label/box style | `ui/ui_factory.gd` |
+| Level test | `tools/test_level.gd`, `tools/test_level.tscn` |
 | Road test | `tools/test_roads.gd`, `tools/test_roads.tscn` |
 | Pan, pinch zoom, wheel zoom | `core/map_camera.gd` |
 | Project settings, autoload order, input emulation | `project.godot` |
@@ -59,7 +64,7 @@ Branch `stage-N`, one-line English commits (`stage 3: road building`), PR to `ma
 `.godot/`, `*.import`, `*.uid`, binaries in `fonts/`, `audio/`; large `.tscn` files.
 
 ## Test
-`godot --headless --path . --import` (once), then `godot --headless --path . --quit`. Save: `godot --headless --path . res://tools/test_save.tscn`. Roads: `godot --headless --path . res://tools/test_roads.tscn`. Caravans: `godot --headless --path . res://tools/test_caravan.tscn`. Economy: `godot --headless --path . res://tools/test_economy.tscn`. Map: run `res://scenes/game.tscn` (F6 in the editor). Tests print one line: `TEST PASS: x` / `TEST FAIL: x - reason`.
+`godot --headless --path . --import` (once), then `godot --headless --path . --quit`. Save: `godot --headless --path . res://tools/test_save.tscn`. Roads: `godot --headless --path . res://tools/test_roads.tscn`. Caravans: `godot --headless --path . res://tools/test_caravan.tscn`. Economy: `godot --headless --path . res://tools/test_economy.tscn`. Level: `godot --headless --path . res://tools/test_level.tscn`. Map: run `res://scenes/game.tscn` (F6 in the editor). Tests print one line: `TEST PASS: x` / `TEST FAIL: x - reason`.
 
 ## Final reply (short, max about 15 lines)
 Files, manual test steps, then in Persian:
