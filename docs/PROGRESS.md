@@ -9,7 +9,7 @@
 | 4 | Caravans, pathfinding | done, needs device test | 2026-12-16 |
 | 5 | Production, orders, delivery | done, needs device test | 2026-12-16 |
 | 6 | Goals, win/lose, HUD | done, needs device test | 2026-12-16 |
-| 7 | Level JSON + 10 levels | todo | |
+| 7 | Level JSON + 10 levels | done, needs device test | 2026-12-16 |
 | 8 | Menus, scene flow | todo | |
 | 9 | Coins, full save | todo | |
 | 10 | Meta layer, offline income | todo | |
@@ -30,3 +30,4 @@
 - Stage 4: committed straight to `main` (user request). `core/test_shuttle.gd` is temporary (route `test_route` in `test_map.json`); stage 5 dispatch replaces it. Removing the road a caravan is on sends it back to the last node. Test: `tools/test_caravan.tscn`.
 - Stage 5: committed straight to `main` (user request). `core/test_shuttle.gd` removed; `test_caravan` now tests `Caravan` directly. Level JSON got optional `caravan_count` (test map uses 2). Consumers show `delivered/needed` per good under the city. Known limit: a loaded caravan whose consumer became unreachable waits instead of picking another consumer. Test: `tools/test_economy.tscn`.
 - Stage 6: branch `stage-6` + PR. All 5 tests pass headless on 4.8. `ui/budget_label.gd` removed. HUD/popup text is temporary English (stage 14). Next and Menu are disabled until stage 8. Coins are granted on every win, replays included (stage 9 decides). The test map saves stars under level id 0. Test: `tools/test_level.tscn`.
+- Stage 7: branch `stage-7` + PR. `LevelLoader` + `goods.json` + 10 levels; all pass `tools/test_levels.tscn` with 3 stars. Start level is `Constants.START_LEVEL` or `-- --level=N` until the stage 8 menus. Preset roads are free (cost 0) and permanent. Star thresholds allow about 20 s or more for drawing roads; tune after device play.

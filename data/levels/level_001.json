@@ -1,0 +1,5 @@
+{"id": 1, "name_key": "LEVEL_1", "budget": 300, "time_limit": 90, "road_cost_per_unit": 0.2, "caravan_capacity": 4, "caravan_speed": 240, "caravan_count": 1, "goals": {"deliver": {"silk": 12}}, "stars": {"two_budget_left": 100, "three_time_left": 40},
+ "nodes": [
+  {"id": "s", "type": "producer", "pos": [540, 450], "good": "silk", "rate": 0.8},
+  {"id": "a", "type": "consumer", "pos": [540, 1350], "demand": {"silk": 12}}
+ ]}

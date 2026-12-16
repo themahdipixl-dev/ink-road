@@ -1,0 +1,9 @@
+{"id": 6, "name_key": "LEVEL_6", "budget": 420, "time_limit": 120, "road_cost_per_unit": 0.2, "caravan_capacity": 4, "caravan_speed": 240, "caravan_count": 2, "goals": {"deliver": {"silk": 12, "tea": 10}}, "stars": {"two_budget_left": 40, "three_time_left": 50}, "preset_roads": [["j", "k"]],
+ "nodes": [
+  {"id": "s", "type": "producer", "pos": [200, 400], "good": "silk", "rate": 0.7},
+  {"id": "t", "type": "producer", "pos": [880, 400], "good": "tea", "rate": 0.6},
+  {"id": "j", "type": "junction", "pos": [540, 700]},
+  {"id": "k", "type": "junction", "pos": [540, 1150]},
+  {"id": "a", "type": "consumer", "pos": [220, 1500], "demand": {"silk": 12}},
+  {"id": "b", "type": "consumer", "pos": [860, 1500], "demand": {"tea": 10}}
+ ]}

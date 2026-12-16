@@ -1,0 +1,9 @@
+{"id": 9, "name_key": "LEVEL_9", "budget": 580, "time_limit": 120, "road_cost_per_unit": 0.2, "caravan_capacity": 4, "caravan_speed": 240, "caravan_count": 3, "goals": {"deliver": {"saffron": 16, "tea": 10, "spice": 10}}, "stars": {"two_budget_left": 40, "three_time_left": 40},
+ "nodes": [
+  {"id": "f", "type": "producer", "pos": [540, 300], "good": "saffron", "rate": 0.4},
+  {"id": "t", "type": "producer", "pos": [180, 1000], "good": "tea", "rate": 0.6},
+  {"id": "p", "type": "producer", "pos": [900, 1000], "good": "spice", "rate": 0.6},
+  {"id": "j", "type": "junction", "pos": [540, 1000]},
+  {"id": "a", "type": "consumer", "pos": [250, 1550], "demand": {"saffron": 8, "tea": 10}},
+  {"id": "b", "type": "consumer", "pos": [830, 1550], "demand": {"saffron": 8, "spice": 10}}
+ ]}

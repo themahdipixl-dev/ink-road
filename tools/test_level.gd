@@ -17,6 +17,7 @@ func _ready() -> void:
 	_check(LevelRunner.count_stars(80, 39.0, 80, 40.0) == 2, "two stars")
 	_check(LevelRunner.count_stars(80, 40.0, 80, 40.0) == 3, "three stars")
 
+	LevelLoader.requested_path = "res://data/levels/test_map.json"
 	var game: Node = await _new_game()
 	var roads: RoadBuilder = _find(game, "RoadBuilder")
 	for pair in [["silk_src", "hub"], ["hub", "town_a"], ["carpet_src", "town_b"],

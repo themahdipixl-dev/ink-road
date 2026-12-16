@@ -1,0 +1,13 @@
+{"id": 10, "name_key": "LEVEL_10", "budget": 880, "time_limit": 110, "road_cost_per_unit": 0.2, "caravan_capacity": 4, "caravan_speed": 240, "caravan_count": 3, "goals": {"deliver": {"silk": 8, "carpet": 8, "saffron": 8, "spice": 8, "tea": 10}}, "stars": {"two_budget_left": 40, "three_time_left": 30},
+ "nodes": [
+  {"id": "s", "type": "producer", "pos": [180, 350], "good": "silk", "rate": 0.7},
+  {"id": "p", "type": "producer", "pos": [540, 300], "good": "spice", "rate": 0.6},
+  {"id": "t", "type": "producer", "pos": [900, 350], "good": "tea", "rate": 0.6},
+  {"id": "c", "type": "producer", "pos": [180, 900], "good": "carpet", "rate": 0.6},
+  {"id": "f", "type": "producer", "pos": [900, 900], "good": "saffron", "rate": 0.4},
+  {"id": "j", "type": "junction", "pos": [540, 700]},
+  {"id": "k", "type": "junction", "pos": [540, 1200]},
+  {"id": "a", "type": "consumer", "pos": [220, 1550], "demand": {"silk": 8, "carpet": 8}},
+  {"id": "b", "type": "consumer", "pos": [860, 1550], "demand": {"saffron": 8, "spice": 8}},
+  {"id": "d", "type": "consumer", "pos": [540, 1580], "demand": {"tea": 10}}
+ ]}

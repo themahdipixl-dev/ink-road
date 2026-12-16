@@ -4,18 +4,36 @@ extends RefCounted
 
 enum Shape { CIRCLE, TRIANGLE, SQUARE, DIAMOND, STAR }
 
-const SHAPES: Dictionary = {
-	"silk": Shape.CIRCLE,
-	"spice": Shape.TRIANGLE,
-	"carpet": Shape.SQUARE,
-	"saffron": Shape.DIAMOND,
-	"tea": Shape.STAR,
+const DATA_PATH: String = "res://data/goods.json"
+const SHAPE_NAMES: Dictionary = {
+	"circle": Shape.CIRCLE,
+	"triangle": Shape.TRIANGLE,
+	"square": Shape.SQUARE,
+	"diamond": Shape.DIAMOND,
+	"star": Shape.STAR,
 }
+
+static var _shapes: Dictionary = {}  # good key -> Shape, filled from DATA_PATH
+
+
+static func exists(good: String) -> bool:
+	return _get_shapes().has(good)
+
+
+static func _get_shapes() -> Dictionary:
+	if _shapes.is_empty():
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
+		if not parsed is Dictionary:
+			push_error("Invalid goods file: %s" % DATA_PATH)
+			return _shapes
+		for entry: Dictionary in parsed.get("goods", []):
+			_shapes[entry["key"]] = SHAPE_NAMES.get(entry["shape"], Shape.CIRCLE)
+	return _shapes
 
 
 ## Draws the icon of `good` centered at `center` on `canvas` (call only from its _draw()).
 static func draw_icon(canvas: CanvasItem, good: String, center: Vector2, radius: float, color: Color) -> void:
-	var shape: int = SHAPES.get(good, Shape.CIRCLE)
+	var shape: int = _get_shapes().get(good, Shape.CIRCLE)
 	match shape:
 		Shape.CIRCLE:
 			canvas.draw_circle(center, radius, color)

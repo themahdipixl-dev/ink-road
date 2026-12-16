@@ -69,6 +69,8 @@ const CARAVAN_COUNT_DEFAULT: int = 1
 const DISPATCH_INTERVAL_SEC: float = 0.25
 
 # Level rules
+const START_LEVEL: int = 1
+const MAX_GOODS_PER_CONSUMER: int = 2  # the city drawing fits two
 const LOSE_CHECK_INTERVAL_SEC: float = 1.0
 const UNREACHABLE_COST: int = 1000000000
 const COINS_PER_STAR: int = 10

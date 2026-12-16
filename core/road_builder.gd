@@ -54,19 +54,30 @@ func try_build(a_id: String, b_id: String) -> bool:
 	if not can_build(a_id, b_id):
 		return false
 	var cost: int = get_cost(a_id, b_id)
-	var road_id: int = graph.add_edge(a_id, b_id, cost)
-	var road := Road.new()
-	_road_layer.add_child(road)
-	road.setup(graph.get_node_position(a_id), graph.get_node_position(b_id))
-	_roads[road_id] = road
+	var road_id: int = _add_road(a_id, b_id, cost)
 	budget -= cost
 	EventBus.road_built.emit(road_id, a_id, b_id, cost)
 	EventBus.budget_changed.emit(budget)
 	return true
 
 
+## A free road given by the level. It costs nothing and cannot be removed.
+func add_preset(a_id: String, b_id: String) -> void:
+	if not graph.has_edge(a_id, b_id):
+		_add_road(a_id, b_id, 0)
+
+
+func _add_road(a_id: String, b_id: String, cost: int) -> int:
+	var road_id: int = graph.add_edge(a_id, b_id, cost)
+	var road := Road.new()
+	_road_layer.add_child(road)
+	road.setup(graph.get_node_position(a_id), graph.get_node_position(b_id))
+	_roads[road_id] = road
+	return road_id
+
+
 func remove_road(road_id: int) -> void:
-	if not _roads.has(road_id):
+	if not _roads.has(road_id) or int(graph.get_edge(road_id)["cost"]) == 0:
 		return
 	budget += floori(int(graph.get_edge(road_id)["cost"]) * Constants.ROAD_REFUND_RATIO)
 	graph.remove_edge(road_id)
