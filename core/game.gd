@@ -1,9 +1,7 @@
 extends Node2D
-## Game scene root: builds the test level, wires camera, roads, dispatcher, rules and UI,
+## Game scene root: builds the level, wires camera, roads, dispatcher, rules and UI,
 ## and applies pause/restart requests.
 ## Must NOT hold road rules, caravan movement, economy or level rules.
-
-const TEST_MAP_PATH: String = "res://data/levels/test_map.json"
 
 var _cities: Array[City] = []
 var _camera: MapCamera
@@ -18,16 +16,20 @@ func _ready() -> void:
 	add_child(ResultPopup.new())
 	EventBus.pause_requested.connect(_on_pause_requested)
 	EventBus.restart_requested.connect(_on_restart_requested)
-	var map: Dictionary = _load_map()
+	var map: Dictionary = LevelLoader.load_level(LevelLoader.start_path())
+	if map.is_empty():
+		return
 	var roads := RoadBuilder.new()
 	add_child(roads)
 	roads.setup(_camera, int(map.get("budget", 0)), float(map.get("road_cost_per_unit", 0.0)))
-	for node_data in map.get("nodes", []):
+	for node_data in map["nodes"]:
 		var city := City.new()
 		add_child(city)
 		city.setup(node_data)
 		_cities.append(city)
 		roads.register_city(city)
+	for pair: Array in map.get("preset_roads", []):
+		roads.add_preset(pair[0], pair[1])
 	var dispatcher := Dispatcher.new()
 	add_child(dispatcher)
 	dispatcher.setup(
@@ -53,11 +55,3 @@ func _is_over_city(world_pos: Vector2) -> bool:
 		if city.contains_point(world_pos):
 			return true
 	return false
-
-
-func _load_map() -> Dictionary:
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(TEST_MAP_PATH))
-	if typeof(parsed) != TYPE_DICTIONARY or not (parsed as Dictionary).has("nodes"):
-		push_error("Invalid map file: %s" % TEST_MAP_PATH)
-		return {}
-	return parsed

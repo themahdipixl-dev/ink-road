@@ -1,0 +1,7 @@
+{"goods": [
+  {"key": "silk", "name_key": "GOOD_SILK", "shape": "circle"},
+  {"key": "spice", "name_key": "GOOD_SPICE", "shape": "triangle"},
+  {"key": "carpet", "name_key": "GOOD_CARPET", "shape": "square"},
+  {"key": "saffron", "name_key": "GOOD_SAFFRON", "shape": "diamond"},
+  {"key": "tea", "name_key": "GOOD_TEA", "shape": "star"}
+]}
