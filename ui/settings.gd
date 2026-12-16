@@ -1,6 +1,7 @@
 extends Control
 ## Basic settings: sound, music and vibration toggles saved through GameState, plus a
-## debug-only progress reset. Must NOT apply the settings itself (audio and haptics read them).
+## debug-only progress reset. Announces a change with `setting_changed`.
+## Must NOT apply the settings itself (AudioService and Haptics read them).
 
 const TOGGLES: Dictionary = {"sfx": "Sound", "music": "Music", "haptics": "Vibration"}
 
@@ -28,6 +29,7 @@ func _add_toggle(parent: Control, key: String, title: String) -> void:
 	button.pressed.connect(func() -> void:
 		GameState.set_setting(key, not bool(GameState.get_setting(key)))
 		button.text = _toggle_text(key, title)
+		EventBus.setting_changed.emit(key, GameState.get_setting(key))
 	)
 	parent.add_child(button)
 

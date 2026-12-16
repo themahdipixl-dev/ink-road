@@ -1,6 +1,6 @@
 extends Node2D
-## Game scene root: builds the level, wires camera, roads, dispatcher, rules and UI,
-## and applies pause/restart requests.
+## Game scene root: builds the level, wires camera, roads, dispatcher, rules, feedback effects
+## and UI, and applies pause/restart requests.
 ## Must NOT hold road rules, caravan movement, economy or level rules.
 
 var _cities: Array[City] = []
@@ -41,6 +41,9 @@ func _ready() -> void:
 		float(map.get("caravan_speed", 0.0)) * (1.0 + speed_bonus),
 		int(map.get("caravan_count", Constants.CARAVAN_COUNT_DEFAULT)), capacity_bonus
 	)
+	var juice := Juice.new()
+	add_child(juice)
+	juice.setup(_camera, _cities)
 	var runner := LevelRunner.new()
 	add_child(runner)
 	runner.setup(map, ReachCheck.new(roads.graph, _cities, dispatcher, cost_per_unit))

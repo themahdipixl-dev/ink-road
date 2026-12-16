@@ -1,0 +1,64 @@
+{
+	"audio": {
+		"sfx_rate": 22050,
+		"music_rate": 11025,
+		"sfx_volume_db": -6.0,
+		"music_volume_db": -20.0,
+		"sfx_voices": 8,
+		"min_gap_sec": 0.04,
+		"attack_sec": 0.004,
+		"release_sec": 0.03,
+		"chord_fade_sec": 1.2,
+		"default_music": "calm",
+		"sfx": {
+			"click": {"wave": "triangle", "segments": [[700, 700, 0.05, 0.4]]},
+			"road_build": {"wave": "triangle", "segments": [[200, 300, 0.09, 0.6], [300, 450, 0.1, 0.5]]},
+			"road_remove": {"wave": "triangle", "segments": [[320, 160, 0.16, 0.5]]},
+			"deliver": {"wave": "sine", "segments": [[1047, 1047, 0.06, 0.5], [1568, 1568, 0.12, 0.5]]},
+			"win": {"wave": "sine", "segments": [[523, 523, 0.12, 0.5], [659, 659, 0.12, 0.5], [784, 784, 0.12, 0.5], [1047, 1047, 0.3, 0.55]]},
+			"fail": {"wave": "triangle", "segments": [[392, 392, 0.15, 0.5], [330, 330, 0.15, 0.5], [262, 262, 0.35, 0.5]]},
+			"purchase": {"wave": "sine", "segments": [[784, 784, 0.07, 0.5], [988, 988, 0.07, 0.5], [1319, 1319, 0.16, 0.5]]}
+		},
+		"music": {
+			"calm": {
+				"bpm": 60,
+				"volume": 0.5,
+				"chords": [
+					{"notes": [220.0, 261.63, 329.63], "beats": 4},
+					{"notes": [174.61, 220.0, 261.63], "beats": 4},
+					{"notes": [196.0, 261.63, 329.63], "beats": 4},
+					{"notes": [196.0, 246.94, 293.66], "beats": 4}
+				]
+			}
+		}
+	},
+	"fx": {
+		"max_nodes": 32,
+		"road_draw_sec": 0.25,
+		"road_draw_ease": 0.4,
+		"pop_sec": 0.8,
+		"pop_rise": 130.0,
+		"pop_offset_y": -110.0,
+		"pop_radius": 20.0,
+		"pop_outline": 4.0,
+		"pop_font_size": 44,
+		"pop_text_gap": 14.0,
+		"bursts": {
+			"road": {"count": 8, "speed": 220.0, "speed_min": 0.4, "life": 0.35, "size": 10.0, "drag": 4.0},
+			"delivery": {"count": 10, "speed": 260.0, "speed_min": 0.4, "life": 0.55, "size": 12.0, "drag": 4.0},
+			"win": {"count": 48, "speed": 900.0, "speed_min": 0.3, "life": 1.1, "size": 16.0, "drag": 2.5}
+		},
+		"shake": {
+			"road_built": [4.0, 0.12],
+			"level_completed": [6.0, 0.25],
+			"level_failed": [14.0, 0.4]
+		}
+	},
+	"haptics": {
+		"road_built": 25,
+		"road_removed": 20,
+		"goods_delivered": 15,
+		"level_completed": 120,
+		"level_failed": 200
+	}
+}
