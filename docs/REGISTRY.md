@@ -60,7 +60,7 @@ Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEv
 - Start a level: set `LevelLoader.requested_path = LevelLoader.level_path(id)`, then request `Constants.SCENE_GAME`. Result popup Next does this for `level_id + 1` while `<= Constants.LEVEL_COUNT`; Menu goes to level select.
 - Back: Android back (`NOTIFICATION_WM_GO_BACK_REQUEST`, project `quit_on_go_back=false`) and `ui_cancel` use `Constants.BACK_TARGETS` (game -> level select, level select/settings -> main menu); the main menu quits; boot ignores it.
 - `SceneManager` sets `root.theme = ThemeBuilder.build()` (Button and Label styles).
-- `GameState`: `is_level_unlocked(id)` (level `START_LEVEL` always, else the previous level completed), `get_setting(key) -> Variant`, `set_setting(key, value)` (keys `sfx`, `music`, `haptics`, `language`; saved at once).
+- `GameState`: `is_level_unlocked(id)` (level `START_LEVEL` always, else the previous level completed), `get_setting(key) -> Variant`, `set_setting(key, value)` (keys `sfx`, `music`, `haptics`, `language`, `tutorial`; saved at once).
 - `UiFactory.menu_button(text, on_pressed)`, `UiFactory.scene_button(text, scene_path)`. `LevelButton.setup(level_id, stars, unlocked, on_press)`.
 
 ## Coins and robust save (stage 9)
@@ -102,6 +102,14 @@ Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEv
 - New signal `setting_changed(key, value)`: emitted by the Settings screen after a toggle; `AudioService` reacts to `music`.
 - Android export (stage 17) needs the VIBRATE permission for haptics.
 
+## Tutorial (stage 13)
+- `data/tutorial.json`: `tuning` (hand animation numbers and phase fractions, banner font size and layer, `step_default_sec`) and `levels: {"1": [step, ...], "2": [...], "3": [...]}`. A step: `text` (temporary English until stage 14), optional `hand` (`{kind: "tap", at: city_id}` or `{kind: "drag", from: city_id, to: city_id}`), `advance` (`road_built` | `goods_delivered` | `timer`), optional `seconds` for `timer`. A level with no entry has no tutorial; city ids that do not exist hide the hand.
+- `TutorialConfig` (static, cached): `steps_for(level_id) -> Array`, `last_level() -> int`, `tuning(key) -> float`, and the static flag `replay` (show the tutorial even on completed levels).
+- `Tutorial` (Node, created by `game.gd` after the level is built): `setup(level_id, cities)`. Active only when the level has steps, the `tutorial` setting is on, and the level is not completed (or `TutorialConfig.replay`). Shows one step at a time through `tutorial_text_changed`; advances on `road_built` / `goods_delivered` (any road or delivery) or a timer; stops on `level_completed`, `level_failed` and skip. Completing the last tutorial level (3) or skipping sets the setting `tutorial` to false and clears `replay`. Restart or retry restarts the steps of that level. Logs `tutorial_started`, `tutorial_skipped {level, step}`, `tutorial_completed`.
+- `TutorialHand` (Node2D, world space, z-index from tuning): `show_tap(at)`, `show_drag(from, to)`, `hide_hand()`. `TutorialBanner` (CanvasLayer, layer from tuning): shows the text under the HUD (`HUD_HEIGHT` top margin) and a Skip button at the bottom; ignores mouse except the button; hides on level end.
+- Settings screen: "Replay tutorial" sets the `tutorial` setting, `TutorialConfig.replay = true`, `requested_path` = level `START_LEVEL`, and opens the game scene.
+- Setting `tutorial` (bool, default true) lives in `settings`; no save version bump (the defaults merge adds it).
+
 ## EventBus signals
 ```gdscript
 signal level_started(level_id: int)
@@ -128,6 +136,8 @@ signal offline_income_ready(amount: int)
 signal post_purchased(post_id: String)
 signal upgrade_purchased(key: String, level: int)
 signal setting_changed(key: String, value: Variant)
+signal tutorial_text_changed(text: String) # empty text hides the banner
+signal tutorial_skipped
 ```
 
 ## Autoload API (load order as listed)
@@ -157,7 +167,7 @@ signal setting_changed(key: String, value: Variant)
 {"version":3,"coins":0,"total_stars":0,"level_stars":{"1":3},
  "owned_posts":["post_1"],"upgrades":{"speed":0,"capacity":0,"road_discount":0},
  "last_seen_unix":0,"pending_income":0,
- "settings":{"language":"fa","sfx":true,"music":true,"haptics":true},
+ "settings":{"language":"fa","sfx":true,"music":true,"haptics":true,"tutorial":true},
  "ads_removed":false,"daily":{"last_date":"","streak":0,"weekly_week":""},"analytics_id":""}
 ```
 
