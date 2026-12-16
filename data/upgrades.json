@@ -1,5 +1,0 @@
-{"price_growth": 1.8, "upgrades": [
- {"key": "speed", "name": "Caravan speed", "base_price": 100, "max_level": 5, "step": 0.1, "effect": "+10% per level"},
- {"key": "capacity", "name": "Caravan capacity", "base_price": 150, "max_level": 5, "step": 1, "effect": "+1 per level"},
- {"key": "road_discount", "name": "Road discount", "base_price": 120, "max_level": 5, "step": 0.05, "effect": "-5% per level"}
-]}
