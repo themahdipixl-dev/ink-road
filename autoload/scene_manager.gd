@@ -1,5 +1,5 @@
 extends Node
-## Changes scenes with a fade, applies the shared theme and handles the back button (Android back, Escape).
+## Changes scenes with a fade, applies the language and the shared theme, and handles the back button (Android back, Escape).
 ## Must NOT build screens or hold game rules.
 
 var _fade: ColorRect = ColorRect.new()
@@ -8,6 +8,7 @@ var _busy: bool = false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	Loc.apply_language(str(GameState.get_setting(Constants.LOC_SETTING_LANGUAGE)))
 	get_tree().root.theme = ThemeBuilder.build()
 	var layer := CanvasLayer.new()
 	layer.layer = Constants.FADE_LAYER

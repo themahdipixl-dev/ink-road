@@ -1,0 +1,72 @@
+keys,en,fa
+BACK,Back,بازگشت
+COINS_AMOUNT,%d coins,%d سکه
+MENU_PLAY,Play,بازی
+MENU_DAILY,Daily,مأموریت روزانه
+MENU_POSTS,Trading posts,پایگاه‌های تجاری
+MENU_UPGRADES,Upgrades,ارتقاها
+MENU_SETTINGS,Settings,تنظیمات
+MENU_QUIT,Quit,خروج
+MENU_TOTALS,%d coins    %d stars,%d سکه    %d ستاره
+LEVELS_TITLE,Levels,مراحل
+STARS_COUNT,%d stars,%d ستاره
+RESULT_COMPLETE,Level complete,مرحله تمام شد
+RESULT_TIME_UP,Time is up,زمان تمام شد
+RESULT_NO_BUDGET,Out of budget,بودجه تمام شد
+RESULT_COINS,+%d coins,+%d سکه
+RESULT_STREAK,Streak: %d days,روزهای پیاپی: %d
+RESULT_NEXT,Next,بعدی
+RESULT_RETRY,Retry,تلاش دوباره
+RESULT_MENU,Menu,منو
+DAILY_TITLE,Daily mission,مأموریت روزانه
+DAILY_STREAK,Streak: %d days,روزهای پیاپی: %d
+DAILY_DONE_TODAY,Done today,امروز انجام شد
+DAILY_DONE_WEEK,Done this week,این هفته انجام شد
+DAILY_REWARD,Reward: %d coins + %d per star,جایزه: %d سکه + %d به ازای هر ستاره
+DAILY_PLAY,Play daily,شروع مأموریت روزانه
+WEEKLY_TITLE,Weekly map,نقشه هفتگی
+WEEKLY_PLAY,Play weekly,شروع نقشه هفتگی
+SETTINGS_TITLE,Settings,تنظیمات
+SETTING_SFX,Sound,صدا
+SETTING_MUSIC,Music,موسیقی
+SETTING_HAPTICS,Vibration,لرزش
+SETTING_LANGUAGE,Language,زبان
+SETTING_DIGITS,Digits,ارقام
+SETTING_ON,On,روشن
+SETTING_OFF,Off,خاموش
+SETTING_REPLAY_TUTORIAL,Replay tutorial,تکرار آموزش
+SETTING_RESET,Reset progress (debug),بازنشانی پیشرفت (دیباگ)
+SETTING_RESET_CONFIRM,Tap again to erase,برای پاک کردن دوباره بزنید
+SETTING_RESET_DONE,Progress erased,پیشرفت پاک شد
+POSTS_TITLE,Trading posts,پایگاه‌های تجاری
+POSTS_SUMMARY,%d coins    +%d/s offline,%d سکه    +%d در ثانیه آفلاین
+POST_OWNED,Owned,خریداری شد
+POST_INCOME,+%d/s,+%d در ثانیه
+POST_1,Kashan,کاشان
+POST_2,Yazd,یزد
+POST_3,Kerman,کرمان
+POST_4,Merv,مرو
+POST_5,Samarkand,سمرقند
+UPGRADES_TITLE,Upgrades,ارتقاها
+UPGRADE_MAX,Max,حداکثر
+UPGRADE_SPEED,Caravan speed,سرعت کاروان
+UPGRADE_SPEED_EFFECT,+10% per level,+10٪ در هر سطح
+UPGRADE_CAPACITY,Caravan capacity,ظرفیت کاروان
+UPGRADE_CAPACITY_EFFECT,+1 per level,+1 در هر سطح
+UPGRADE_ROAD_DISCOUNT,Road discount,تخفیف جاده
+UPGRADE_ROAD_DISCOUNT_EFFECT,-5% per level,5٪ کاهش در هر سطح
+OFFLINE_TITLE,Your income,درآمد شما
+OFFLINE_X2,x2 with ad,دو برابر با تبلیغ
+OFFLINE_COLLECT,Collect,دریافت
+TUTORIAL_SKIP,Skip,رد کردن
+TUT_1_1,This city makes silk.,این شهر ابریشم تولید می‌کند.
+TUT_1_2,This city needs silk.,این شهر به ابریشم نیاز دارد.
+TUT_1_3,Drag a road to connect them.,برای وصل کردن آنها جاده بکش.
+TUT_1_4,Caravans carry the silk by themselves.,کاروان ابریشم را خودش می‌برد.
+TUT_2_1,Roads cost budget. Watch the number at the top.,ساخت جاده بودجه مصرف می‌کند. عدد بالای صفحه را ببین.
+TUT_2_2,Connect the silk city to the junction.,شهر ابریشم را به چهارراه وصل کن.
+TUT_2_3,Spare budget and time earn more stars.,بودجه و زمان باقی‌مانده ستاره بیشتری می‌دهد.
+TUT_3_1,Two cities need silk. Start with the junction.,دو شهر به ابریشم نیاز دارند. از چهارراه شروع کن.
+TUT_3_2,Now the first city.,حالا شهر اول.
+TUT_3_3,And the second one.,و حالا شهر دوم.
+TUT_3_4,Shorter roads save budget. Try for three stars.,جاده کوتاه‌تر بودجه را حفظ می‌کند. سه ستاره بگیر.

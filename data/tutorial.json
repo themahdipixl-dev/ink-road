@@ -21,21 +21,21 @@
 	},
 	"levels": {
 		"1": [
-			{"text": "This city makes silk.", "hand": {"kind": "tap", "at": "s"}, "advance": "timer", "seconds": 3.0},
-			{"text": "This city needs silk.", "hand": {"kind": "tap", "at": "a"}, "advance": "timer", "seconds": 3.0},
-			{"text": "Drag a road to connect them.", "hand": {"kind": "drag", "from": "s", "to": "a"}, "advance": "road_built"},
-			{"text": "Caravans carry the silk by themselves.", "advance": "goods_delivered"}
+			{"text": "TUT_1_1", "hand": {"kind": "tap", "at": "s"}, "advance": "timer", "seconds": 3.0},
+			{"text": "TUT_1_2", "hand": {"kind": "tap", "at": "a"}, "advance": "timer", "seconds": 3.0},
+			{"text": "TUT_1_3", "hand": {"kind": "drag", "from": "s", "to": "a"}, "advance": "road_built"},
+			{"text": "TUT_1_4", "advance": "goods_delivered"}
 		],
 		"2": [
-			{"text": "Roads cost budget. Watch the number at the top.", "advance": "timer", "seconds": 4.0},
-			{"text": "Connect the silk city to the junction.", "hand": {"kind": "drag", "from": "s", "to": "j"}, "advance": "road_built"},
-			{"text": "Spare budget and time earn more stars.", "advance": "timer", "seconds": 5.0}
+			{"text": "TUT_2_1", "advance": "timer", "seconds": 4.0},
+			{"text": "TUT_2_2", "hand": {"kind": "drag", "from": "s", "to": "j"}, "advance": "road_built"},
+			{"text": "TUT_2_3", "advance": "timer", "seconds": 5.0}
 		],
 		"3": [
-			{"text": "Two cities need silk. Start with the junction.", "hand": {"kind": "drag", "from": "s", "to": "j"}, "advance": "road_built"},
-			{"text": "Now the first city.", "hand": {"kind": "drag", "from": "j", "to": "a"}, "advance": "road_built"},
-			{"text": "And the second one.", "hand": {"kind": "drag", "from": "j", "to": "b"}, "advance": "road_built"},
-			{"text": "Shorter roads save budget. Try for three stars.", "advance": "timer", "seconds": 5.0}
+			{"text": "TUT_3_1", "hand": {"kind": "drag", "from": "s", "to": "j"}, "advance": "road_built"},
+			{"text": "TUT_3_2", "hand": {"kind": "drag", "from": "j", "to": "a"}, "advance": "road_built"},
+			{"text": "TUT_3_3", "hand": {"kind": "drag", "from": "j", "to": "b"}, "advance": "road_built"},
+			{"text": "TUT_3_4", "advance": "timer", "seconds": 5.0}
 		]
 	}
 }

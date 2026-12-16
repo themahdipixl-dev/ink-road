@@ -24,6 +24,19 @@ const SAVE_CORRUPT_SUFFIX: String = ".corrupt"
 const SAVE_MAX_COINS: int = 1000000000
 const MAX_LEVEL_STARS: int = 3
 
+# Localization
+const LOC_CSV_PATH: String = "res://translations/strings.csv"
+const LOC_LANGUAGES: Array[String] = ["fa", "en"]
+const LOC_LANGUAGE_NAMES: Dictionary = {"fa": "فارسی", "en": "English"}
+const LOC_DEFAULT_LANGUAGE: String = "fa"
+const LOC_SETTING_LANGUAGE: String = "language"
+const LOC_SETTING_DIGITS: String = "digits"  # "fa" | "en"; absent = follows the language
+const LOC_DIGITS_FA: String = "fa"
+const LOC_DIGITS_EN: String = "en"
+const LOC_PERSIAN_ZERO: int = 0x06F0
+const LOC_FONT_PATH: String = "res://fonts/Vazirmatn-Regular.ttf"
+const LOC_FONT_FALLBACKS: Array[String] = ["Vazirmatn", "Noto Sans Arabic", "Noto Naskh Arabic", "Tahoma", "Arial", "sans-serif"]
+
 # Meta layer
 const HEARTBEAT_SEC: float = 30.0  # how often last_seen is stored while playing
 const CLOCK_RESYNC_SEC: int = 86400

@@ -77,7 +77,7 @@ func _draw() -> void:
 	draw_string(
 		ThemeDB.fallback_font,
 		Vector2(-half, Constants.CARAVAN_FONT_SIZE * 0.35),
-		str(load_amount),
+		Loc.num(load_amount),
 		HORIZONTAL_ALIGNMENT_CENTER,
 		Constants.CARAVAN_SIZE,
 		Constants.CARAVAN_FONT_SIZE,

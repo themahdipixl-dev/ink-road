@@ -23,6 +23,6 @@ func _draw() -> void:
 	draw_dashed_line(_from, _to, line_color, Constants.ROAD_WIDTH, Constants.ROAD_DASH_LENGTH)
 	var label_pos: Vector2 = _to + Constants.ROAD_COST_OFFSET
 	draw_string(
-		ThemeDB.fallback_font, label_pos, str(_cost), HORIZONTAL_ALIGNMENT_CENTER,
+		ThemeDB.fallback_font, label_pos, Loc.num(_cost), HORIZONTAL_ALIGNMENT_CENTER,
 		Constants.ROAD_COST_WIDTH, Constants.ROAD_COST_FONT_SIZE, text_color
 	)

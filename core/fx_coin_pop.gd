@@ -17,7 +17,7 @@ var _gap: float = 0.0
 ## `cfg`: the "fx" section of data/juice.json (pop_* keys).
 func start(at: Vector2, text: String, cfg: Dictionary) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_text = text
+	_text = Loc.digits(text)
 	_origin = at + Vector2(0.0, float(cfg.get("pop_offset_y", 0.0)))
 	position = _origin
 	_life = maxf(float(cfg.get("pop_sec", 0.0)), 0.01)

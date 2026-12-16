@@ -81,7 +81,7 @@ func _draw_progress_row(row: int, good_name: String) -> void:
 	var baseline: float = Constants.CITY_RADIUS + Constants.CITY_COUNT_OFFSET + float(row) * Constants.CITY_PROGRESS_ROW_HEIGHT
 	var icon_pos := Vector2(Constants.CITY_PROGRESS_ICON_X, baseline - Constants.CITY_PROGRESS_ICON_RISE)
 	Goods.draw_icon(self, good_name, icon_pos, Constants.CITY_PROGRESS_ICON_RADIUS, Constants.COLOR_INK)
-	var text: String = "%d/%d" % [int(delivered.get(good_name, 0)), int(demand[good_name])]
+	var text: String = Loc.digits("%d/%d" % [int(delivered.get(good_name, 0)), int(demand[good_name])])
 	draw_string(
 		ThemeDB.fallback_font, Vector2(Constants.CITY_PROGRESS_TEXT_X, baseline), text,
 		HORIZONTAL_ALIGNMENT_LEFT, Constants.CITY_PROGRESS_TEXT_WIDTH,

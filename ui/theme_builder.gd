@@ -1,11 +1,13 @@
 class_name ThemeBuilder
 extends RefCounted
-## Builds the shared UI theme in code (colors, rounded boxed buttons, font sizes).
-## Must NOT hold state or create nodes. The font is added in stage 14.
+## Builds the shared UI theme in code (colors, rounded boxed buttons, font sizes, the Persian-capable font).
+## Must NOT hold state or create nodes.
 
 
 static func build() -> Theme:
 	var theme := Theme.new()
+	theme.default_font = Loc.font()
+	ThemeDB.fallback_font = Loc.font()  # used by draw_string in map and effect nodes
 	theme.default_font_size = Constants.BUTTON_FONT_SIZE
 	theme.set_color("font_color", "Label", Constants.COLOR_INK)
 	theme.set_font_size("font_size", "Label", Constants.HUD_GOAL_FONT_SIZE)
