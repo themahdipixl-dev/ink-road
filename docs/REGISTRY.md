@@ -54,6 +54,15 @@ Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEv
 - `RoadBuilder.add_preset(a, b)`: free, permanent road (edge cost 0).
 - A consumer demands at most 2 goods.
 
+## Scene flow and menus (stage 8)
+- Flow: `boot` (0.8 s) -> `main_menu` -> `level_select` -> `game`; `settings` from the main menu. Scene paths are `Constants.SCENE_*`.
+- Change scene only with `EventBus.scene_change_requested(path)`. `SceneManager` (autoload, after GameState) fades out (`FADE_SEC`), unpauses the tree, calls `change_scene_to_file`, fades in. Requests during a change are ignored.
+- Start a level: set `LevelLoader.requested_path = LevelLoader.level_path(id)`, then request `Constants.SCENE_GAME`. Result popup Next does this for `level_id + 1` while `<= Constants.LEVEL_COUNT`; Menu goes to level select.
+- Back: Android back (`NOTIFICATION_WM_GO_BACK_REQUEST`, project `quit_on_go_back=false`) and `ui_cancel` use `Constants.BACK_TARGETS` (game -> level select, level select/settings -> main menu); the main menu quits; boot ignores it.
+- `SceneManager` sets `root.theme = ThemeBuilder.build()` (Button and Label styles).
+- `GameState`: `is_level_unlocked(id)` (level `START_LEVEL` always, else the previous level completed), `get_setting(key) -> Variant`, `set_setting(key, value)` (keys `sfx`, `music`, `haptics`, `language`; saved at once).
+- `UiFactory.menu_button(text, on_pressed)`, `UiFactory.scene_button(text, scene_path)`. `LevelButton.setup(level_id, stars, unlocked, on_press)`.
+
 ## EventBus signals
 ```gdscript
 signal level_started(level_id: int)
@@ -82,7 +91,8 @@ signal scene_change_requested(scene_path: String)
 - `SaveService`: `load_data(path) -> Dictionary`, `save_data(data, path) -> bool`, `default_data()`.
 - `Analytics`: `log_event(event_name, params)`.
 - `AudioService`: `play_sfx(name)`, `play_music(name)`.
-- `GameState`: `coins`, `total_stars`, `add_coins(n)`, `spend_coins(n) -> bool`, `get_level_stars(id)`, `is_level_completed(id)`, `set_level_stars(id, stars)`. Records stars on `level_completed`.
+- `GameState`: `coins`, `total_stars`, `add_coins(n)`, `spend_coins(n) -> bool`, `get_level_stars(id)`, `is_level_completed(id)`, `is_level_unlocked(id)`, `set_level_stars(id, stars)`, `get_setting(key)`, `set_setting(key, value)`. Records stars on `level_completed`.
+- `SceneManager`: no public API; reacts to `scene_change_requested` and the back button.
 
 ## Level JSON (`data/levels/level_001.json`)
 ```json

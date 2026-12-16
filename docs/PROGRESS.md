@@ -10,7 +10,7 @@
 | 5 | Production, orders, delivery | done, needs device test | 2026-12-16 |
 | 6 | Goals, win/lose, HUD | done, needs device test | 2026-12-16 |
 | 7 | Level JSON + 10 levels | done, needs device test | 2026-12-16 |
-| 8 | Menus, scene flow | todo | |
+| 8 | Menus, scene flow | done, not run (no test requested) | 2026-12-16 |
 | 9 | Coins, full save | todo | |
 | 10 | Meta layer, offline income | todo | |
 | 11 | Daily mission, generator | todo | |
@@ -31,3 +31,4 @@
 - Stage 5: committed straight to `main` (user request). `core/test_shuttle.gd` removed; `test_caravan` now tests `Caravan` directly. Level JSON got optional `caravan_count` (test map uses 2). Consumers show `delivered/needed` per good under the city. Known limit: a loaded caravan whose consumer became unreachable waits instead of picking another consumer. Test: `tools/test_economy.tscn`.
 - Stage 6: branch `stage-6` + PR. All 5 tests pass headless on 4.8. `ui/budget_label.gd` removed. HUD/popup text is temporary English (stage 14). Next and Menu are disabled until stage 8. Coins are granted on every win, replays included (stage 9 decides). The test map saves stars under level id 0. Test: `tools/test_level.tscn`.
 - Stage 7: branch `stage-7` + PR. `LevelLoader` + `goods.json` + 10 levels; all pass `tools/test_levels.tscn` with 3 stars. Start level is `Constants.START_LEVEL` or `-- --level=N` until the stage 8 menus. Preset roads are free (cost 0) and permanent. Star thresholds allow about 20 s or more for drawing roads; tune after device play.
+- Stage 8: committed straight to `main` (user request); no test run was requested, so nothing was executed. Main scene is still `boot.tscn` (0.8 s) -> main menu. New autoload `SceneManager`. 9 new files (over the ~8 guideline: three screens each need a `.tscn`). Settings toggles only store values; audio/haptics read them in later stages. Menu texts are temporary English (stage 14); no font file yet, theme uses the engine default font. Escape acts like Android back (main menu quits). The HUD has no menu button; back leaves a level for level select. Raise `Constants.LEVEL_COUNT` when levels are added.

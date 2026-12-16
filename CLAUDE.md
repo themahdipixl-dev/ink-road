@@ -10,12 +10,17 @@ Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the need
 |---|---|
 | Colors, sizes, names, tuning numbers | `core/constants.gd` |
 | Signals | `autoload/event_bus.gd` |
-| Coins, stars, level progress | `autoload/game_state.gd` |
+| Coins, stars, level progress, unlock, settings values | `autoload/game_state.gd` |
 | Save format, load/write | `autoload/save_service.gd` |
 | Sound, music | `autoload/audio_service.gd` |
 | Event logging | `autoload/analytics.gd` |
+| Scene change, fade, back button, global theme | `autoload/scene_manager.gd` |
 | Save persistence test | `tools/test_save.gd`, `tools/test_save.tscn` |
 | Boot screen | `ui/boot.gd`, `scenes/boot.tscn` |
+| Main menu | `ui/main_menu.gd`, `scenes/main_menu.tscn` |
+| Level select grid | `ui/level_select.gd`, `ui/level_button.gd`, `scenes/level_select.tscn` |
+| Settings screen | `ui/settings.gd`, `scenes/settings.tscn` |
+| UI theme in code | `ui/theme_builder.gd` |
 | Game scene root, wiring | `core/game.gd`, `scenes/game.tscn` |
 | Level loading and validation | `core/level_loader.gd` |
 | Levels, goods, test map | `data/levels/level_NNN.json`, `data/goods.json`, `data/levels/test_map.json` |
@@ -35,8 +40,8 @@ Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the need
 | Timer, goals, stars, win/lose | `core/level_runner.gd` |
 | Out-of-budget lose check | `core/reach_check.gd` |
 | HUD, goal entry | `ui/hud.gd`, `ui/goal_item.gd` |
-| Win/lose popup, stars | `ui/result_popup.gd`, `ui/star_row.gd` |
-| Shared button/label/box style | `ui/ui_factory.gd` |
+| Win/lose popup, next/retry/menu, stars | `ui/result_popup.gd`, `ui/star_row.gd` |
+| Shared button/label/box style, menu buttons | `ui/ui_factory.gd` |
 | Level test | `tools/test_level.gd`, `tools/test_level.tscn` |
 | Road test | `tools/test_roads.gd`, `tools/test_roads.tscn` |
 | Pan, pinch zoom, wheel zoom | `core/map_camera.gd` |
@@ -67,7 +72,7 @@ Branch `stage-N`, one-line English commits (`stage 3: road building`), PR to `ma
 `.godot/`, `*.import`, `*.uid`, binaries in `fonts/`, `audio/`; large `.tscn` files.
 
 ## Test
-`godot --headless --path . --import` (once), then `godot --headless --path . --quit`. Save: `godot --headless --path . res://tools/test_save.tscn`. Roads: `godot --headless --path . res://tools/test_roads.tscn`. Caravans: `godot --headless --path . res://tools/test_caravan.tscn`. Economy: `godot --headless --path . res://tools/test_economy.tscn`. Level: `godot --headless --path . res://tools/test_level.tscn`. Levels: `godot --headless --fixed-fps 30 --path . res://tools/test_levels.tscn`. Play level N: `godot --path . res://scenes/game.tscn -- --level=N`. Map: run `res://scenes/game.tscn` (F6 in the editor). Tests print one line: `TEST PASS: x` / `TEST FAIL: x - reason`.
+`godot --headless --path . --import` (once), then `godot --headless --path . --quit`. Save: `godot --headless --path . res://tools/test_save.tscn`. Roads: `godot --headless --path . res://tools/test_roads.tscn`. Caravans: `godot --headless --path . res://tools/test_caravan.tscn`. Economy: `godot --headless --path . res://tools/test_economy.tscn`. Level: `godot --headless --path . res://tools/test_level.tscn`. Levels: `godot --headless --fixed-fps 30 --path . res://tools/test_levels.tscn`. Play level N: `godot --path . res://scenes/game.tscn -- --level=N`. Map: run `res://scenes/game.tscn` (F6 in the editor). Full flow: run the project (boot -> menu). Tests print one line: `TEST PASS: x` / `TEST FAIL: x - reason`.
 
 ## Final reply (short, max about 15 lines)
 Files, manual test steps, then in Persian:
