@@ -12,7 +12,7 @@ Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the need
 | Sound, music, particle, shake and haptic numbers; sound definitions | `data/juice.json`, `core/juice_config.gd` |
 | Signals | `autoload/event_bus.gd` |
 | Coins, stars, posts, upgrades, offline income, level progress, unlock, settings values, daily record and claim, debug reset | `autoload/game_state.gd` |
-| Save load/write, backup, corrupt-file recovery | `autoload/save_service.gd` |
+| Save load/write, backup, corrupt-file recovery, default save | `autoload/save_service.gd` |
 | Save version upgrades, sanitizing loaded values | `core/save_migration.gd` |
 | Trading posts and upgrades data, prices, effects | `core/meta_catalog.gd`, `data/posts.json`, `data/upgrades.json` |
 | Offline income math, clock defense | `core/idle_income.gd` |
@@ -24,13 +24,17 @@ Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the need
 | Building sounds and music from data (synth) | `core/sfx_synth.gd` |
 | Phone vibration | `core/haptics.gd` |
 | Game-scene feedback (bursts, coin pops, shake, haptic triggers) | `core/juice.gd`, `core/fx_burst.gd`, `core/fx_coin_pop.gd` |
+| Tutorial steps (texts, hand targets, advance rule), tuning numbers | `data/tutorial.json`, `core/tutorial_config.gd` |
+| Tutorial flow (start rule, step advance, skip, finish) | `core/tutorial.gd` |
+| Tutorial finger animation (tap, drag) | `core/tutorial_hand.gd` |
+| Tutorial text banner and Skip button | `ui/tutorial_banner.gd` |
 | Event logging | `autoload/analytics.gd` |
 | Scene change, fade, back button, global theme | `autoload/scene_manager.gd` |
 | Save robustness and reward test | `tools/test_save.gd`, `tools/test_save.tscn` |
 | Boot screen | `ui/boot.gd`, `scenes/boot.tscn` |
 | Main menu | `ui/main_menu.gd`, `scenes/main_menu.tscn` |
 | Level select grid | `ui/level_select.gd`, `ui/level_button.gd`, `scenes/level_select.tscn` |
-| Settings screen (toggles, debug reset) | `ui/settings.gd`, `scenes/settings.tscn` |
+| Settings screen (toggles, replay tutorial, debug reset) | `ui/settings.gd`, `scenes/settings.tscn` |
 | Daily mission / weekly map screen | `ui/daily_screen.gd`, `scenes/daily.tscn` |
 | UI theme in code | `ui/theme_builder.gd` |
 | Game scene root, wiring | `core/game.gd`, `scenes/game.tscn` |
