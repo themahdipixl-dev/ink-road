@@ -30,6 +30,12 @@ Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEv
 - `MapGraph`: `add_node`, `get_node_position`, `get_length`, `has_edge`, `add_edge`, `get_edge(id) -> {a, b, cost}`, `remove_edge`, `find_edge_near(point, max_distance) -> int`.
 - Road ids start at 1. Cost = `ceil(length x road_cost_per_unit)`, refund = `floor(cost x 0.5)`.
 
+## Caravan classes (stage 4)
+- `PathFinder.find_path(graph, from_id, to_id) -> Array[String]` (empty if unreachable).
+- `Caravan` (Node2D): `setup(id, graph, start_node, capacity, speed)`, `go_to(node_id) -> bool`, `is_moving()`, `on_roads_changed()`, `at_node`, `load_amount`, `capacity`. Emits `caravan_spawned`, `caravan_arrived` (also when a cut-off trip stops early: check `at_node`).
+- `MapGraph.get_neighbors(node_id) -> Array[String]`.
+- Caravan speed is design px per second.
+
 ## EventBus signals
 ```gdscript
 signal level_started(level_id: int)

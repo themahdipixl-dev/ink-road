@@ -22,6 +22,10 @@ Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the need
 | Road rules, drag, long-press removal, budget | `core/road_builder.gd` |
 | Road graph data | `core/map_graph.gd` |
 | Road and drag-preview drawing | `core/road.gd`, `core/road_preview.gd` |
+| Shortest path | `core/path_finder.gd` |
+| Caravan movement, load, drawing | `core/caravan.gd` |
+| Temporary test caravan loop (until stage 5) | `core/test_shuttle.gd` |
+| Caravan test | `tools/test_caravan.gd`, `tools/test_caravan.tscn` |
 | Budget number on screen | `ui/budget_label.gd` |
 | Road test | `tools/test_roads.gd`, `tools/test_roads.tscn` |
 | Pan, pinch zoom, wheel zoom | `core/map_camera.gd` |
@@ -52,7 +56,7 @@ Branch `stage-N`, one-line English commits (`stage 3: road building`), PR to `ma
 `.godot/`, `*.import`, `*.uid`, binaries in `fonts/`, `audio/`; large `.tscn` files.
 
 ## Test
-`godot --headless --path . --import` (once), then `godot --headless --path . --quit`. Save: `godot --headless --path . res://tools/test_save.tscn`. Roads: `godot --headless --path . res://tools/test_roads.tscn`. Map: run `res://scenes/game.tscn` (F6 in the editor). Tests print one line: `TEST PASS: x` / `TEST FAIL: x - reason`.
+`godot --headless --path . --import` (once), then `godot --headless --path . --quit`. Save: `godot --headless --path . res://tools/test_save.tscn`. Roads: `godot --headless --path . res://tools/test_roads.tscn`. Caravans: `godot --headless --path . res://tools/test_caravan.tscn`. Map: run `res://scenes/game.tscn` (F6 in the editor). Tests print one line: `TEST PASS: x` / `TEST FAIL: x - reason`.
 
 ## Final reply (short, max about 15 lines)
 Files, manual test steps, then in Persian:

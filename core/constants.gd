@@ -53,6 +53,10 @@ const ROAD_COST_FONT_SIZE: int = 48
 const ROAD_COST_WIDTH: float = 200.0
 const ROAD_COST_OFFSET: Vector2 = Vector2(-100.0, -90.0)
 
+# Caravans
+const CARAVAN_SIZE: float = 56.0
+const CARAVAN_FONT_SIZE: int = 36
+
 # Budget label (screen space)
 const BUDGET_LABEL_POSITION: Vector2 = Vector2(48.0, 48.0)
 const BUDGET_FONT_SIZE: int = 72

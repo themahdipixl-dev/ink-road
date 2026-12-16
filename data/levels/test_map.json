@@ -3,6 +3,9 @@
   "name_key": "TEST_MAP",
   "budget": 600,
   "road_cost_per_unit": 0.2,
+  "caravan_capacity": 4,
+  "caravan_speed": 240,
+  "test_route": ["silk_src", "town_a"],
   "nodes": [
     {"id": "silk_src", "type": "producer", "pos": [200, 400], "good": "silk", "rate": 0.5},
     {"id": "spice_src", "type": "producer", "pos": [850, 450], "good": "spice", "rate": 0.4},

@@ -27,6 +27,16 @@ func has_edge(a_id: String, b_id: String) -> bool:
 	return false
 
 
+func get_neighbors(node_id: String) -> Array[String]:
+	var neighbors: Array[String] = []
+	for edge: Dictionary in _edges.values():
+		if edge["a"] == node_id:
+			neighbors.append(edge["b"])
+		elif edge["b"] == node_id:
+			neighbors.append(edge["a"])
+	return neighbors
+
+
 func add_edge(a_id: String, b_id: String, cost: int) -> int:
 	var road_id: int = _next_road_id
 	_next_road_id += 1
