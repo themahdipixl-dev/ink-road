@@ -21,7 +21,7 @@ Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEv
 
 ## Map classes (stage 2)
 - `City` (Node2D): `setup(node_dict)`, `city_id`, `type` (`City.Type`), `good`, `demand`, `contains_point(world_pos)`, `get_touch_radius()` (>= 48px).
-- `Goods`: `SHAPES`, `draw_icon(canvas, good, center, radius, color)`. `ShapeDraw`: `regular_polygon`, `star`.
+- `Goods`: `draw_icon(canvas, good, center, radius, color)`. `ShapeDraw`: `regular_polygon`, `star`.
 - `MapCamera` (Camera2D): one-finger pan, pinch/wheel zoom 0.5-2.5, `is_pan_blocked: Callable(world_pos) -> bool`, `screen_to_world(pos)`.
 - Test map: `data/levels/test_map.json` (same node format as level JSON).
 
@@ -47,6 +47,12 @@ Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEv
 - `LevelRunner` (Node): `setup(level, reach)`, `time_left`, `is_over`, `count_stars(...)` (static). Goals come from `goals.deliver`, counted over all consumers. Grants coins with `GameState.add_coins`, puts `{budget_left, time_left, coins}` in `stats`, then pauses the tree.
 - `ReachCheck.is_goal_unreachable(goals, delivered, budget)`: true only if budget plus refunds cannot connect an unmet goal (lower bound) and all caravans are idle and empty.
 - `Hud`, `ResultPopup` (CanvasLayer, process always). `game.gd` handles `pause_requested` and `restart_requested`.
+
+## Level loading (stage 7)
+- `LevelLoader` (static): `load_level(path) -> Dictionary` ({} + `push_error` per problem), `validate(level) -> Array[String]`, `level_path(id)`, `start_path()`, `requested_path` (set it to choose the level).
+- `data/goods.json`: `goods: [{key, name_key, shape}]`; `Goods.exists(key)` replaces `Goods.SHAPES`.
+- `RoadBuilder.add_preset(a, b)`: free, permanent road (edge cost 0).
+- A consumer demands at most 2 goods.
 
 ## EventBus signals
 ```gdscript

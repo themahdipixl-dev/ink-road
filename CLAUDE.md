@@ -16,7 +16,10 @@ Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the need
 | Event logging | `autoload/analytics.gd` |
 | Save persistence test | `tools/test_save.gd`, `tools/test_save.tscn` |
 | Boot screen | `ui/boot.gd`, `scenes/boot.tscn` |
-| Game scene root, test map loading, wiring | `core/game.gd`, `scenes/game.tscn`, `data/levels/test_map.json` |
+| Game scene root, wiring | `core/game.gd`, `scenes/game.tscn` |
+| Level loading and validation | `core/level_loader.gd` |
+| Levels, goods, test map | `data/levels/level_NNN.json`, `data/goods.json`, `data/levels/test_map.json` |
+| All-levels solvability test | `tools/test_levels.gd`, `tools/test_levels.tscn`, `tools/level_solutions.json` |
 | Drawing a map node, hit test, order progress text | `core/city.gd` |
 | Good icons and shapes | `core/goods.gd`, `core/shape_draw.gd` |
 | Road rules, drag, long-press removal, budget | `core/road_builder.gd` |
@@ -64,7 +67,7 @@ Branch `stage-N`, one-line English commits (`stage 3: road building`), PR to `ma
 `.godot/`, `*.import`, `*.uid`, binaries in `fonts/`, `audio/`; large `.tscn` files.
 
 ## Test
-`godot --headless --path . --import` (once), then `godot --headless --path . --quit`. Save: `godot --headless --path . res://tools/test_save.tscn`. Roads: `godot --headless --path . res://tools/test_roads.tscn`. Caravans: `godot --headless --path . res://tools/test_caravan.tscn`. Economy: `godot --headless --path . res://tools/test_economy.tscn`. Level: `godot --headless --path . res://tools/test_level.tscn`. Map: run `res://scenes/game.tscn` (F6 in the editor). Tests print one line: `TEST PASS: x` / `TEST FAIL: x - reason`.
+`godot --headless --path . --import` (once), then `godot --headless --path . --quit`. Save: `godot --headless --path . res://tools/test_save.tscn`. Roads: `godot --headless --path . res://tools/test_roads.tscn`. Caravans: `godot --headless --path . res://tools/test_caravan.tscn`. Economy: `godot --headless --path . res://tools/test_economy.tscn`. Level: `godot --headless --path . res://tools/test_level.tscn`. Levels: `godot --headless --fixed-fps 30 --path . res://tools/test_levels.tscn`. Play level N: `godot --path . res://scenes/game.tscn -- --level=N`. Map: run `res://scenes/game.tscn` (F6 in the editor). Tests print one line: `TEST PASS: x` / `TEST FAIL: x - reason`.
 
 ## Final reply (short, max about 15 lines)
 Files, manual test steps, then in Persian:
