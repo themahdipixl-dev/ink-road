@@ -20,6 +20,14 @@ static func exists(good: String) -> bool:
 	return _get_shapes().has(good)
 
 
+## All good keys in file order (stable, so seeded generators stay deterministic).
+static func keys() -> Array[String]:
+	var result: Array[String] = []
+	for key: String in _get_shapes():
+		result.append(key)
+	return result
+
+
 static func _get_shapes() -> Dictionary:
 	if _shapes.is_empty():
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))

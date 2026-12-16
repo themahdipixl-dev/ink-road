@@ -32,6 +32,7 @@ static func sanitize(data: Dictionary) -> Dictionary:
 	data["last_seen_unix"] = maxi(_to_int(data.get("last_seen_unix"), 0), 0)
 	data["owned_posts"] = _clean_posts(data.get("owned_posts"))
 	data["upgrades"] = _clean_upgrades(data.get("upgrades"))
+	data["daily"] = DailyMission.sanitize(data.get("daily"))
 	return data
 
 
@@ -42,6 +43,8 @@ static func _upgrade_step(_data: Dictionary, from_version: int) -> void:
 			pass  # Version 0 had no version key; the defaults merge adds every new key.
 		1:
 			pass  # Version 2 added pending_income; the defaults merge covers it.
+		2:
+			pass  # Version 3 added daily.weekly_week; the defaults merge and sanitize cover it.
 		_:
 			push_error("No save migration from version %d" % from_version)
 

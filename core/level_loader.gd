@@ -4,16 +4,29 @@ extends RefCounted
 ## Must NOT build nodes or apply game rules.
 
 const LEVEL_PATH: String = "res://data/levels/level_%03d.json"
+const GENERATED_PATH: String = "generated://level"  # stands for `generated_level` in `requested_path`
 const NODE_TYPES: Array[String] = ["producer", "consumer", "junction"]
 const NUMBER_KEYS: Array[String] = [
 	"id", "budget", "time_limit", "road_cost_per_unit", "caravan_capacity", "caravan_speed",
 ]
 
 static var requested_path: String = ""  # set by tests or menus to override the start level
+static var generated_level: Dictionary = {}  # the level behind GENERATED_PATH
 
 
 static func level_path(level_id: int) -> String:
 	return LEVEL_PATH % level_id
+
+
+## Makes the next game scene play `level` (a daily mission or weekly map). Setting
+## `requested_path` to a normal level path leaves this mode.
+static func use_generated(level: Dictionary) -> void:
+	generated_level = level.duplicate(true)
+	requested_path = GENERATED_PATH
+
+
+static func is_generated() -> bool:
+	return requested_path == GENERATED_PATH
 
 
 ## `requested_path`, else `--level=N` from the user arguments, else the first level.
@@ -28,6 +41,8 @@ static func start_path() -> String:
 
 ## The level dictionary, or {} after pushing one error per problem.
 static func load_level(path: String) -> Dictionary:
+	if path == GENERATED_PATH:
+		return _checked(path, generated_level.duplicate(true))
 	if not FileAccess.file_exists(path):
 		push_error("Level %s: file not found" % path)
 		return {}
@@ -38,10 +53,7 @@ static func load_level(path: String) -> Dictionary:
 	if not json.data is Dictionary:
 		push_error("Level %s: root must be an object" % path)
 		return {}
-	var errors: Array[String] = validate(json.data)
-	for error in errors:
-		push_error("Level %s: %s" % [path, error])
-	return json.data if errors.is_empty() else {}
+	return _checked(path, json.data as Dictionary)
 
 
 static func validate(level: Dictionary) -> Array[String]:
@@ -69,6 +81,14 @@ static func validate(level: Dictionary) -> Array[String]:
 	_check_roads(level.get("preset_roads", []), ids, errors)
 	_check_goals(level.get("goals"), produced, demanded, errors)
 	return errors
+
+
+# Reports every problem of a parsed level; {} when there is any.
+static func _checked(path: String, level: Dictionary) -> Dictionary:
+	var errors: Array[String] = validate(level)
+	for error in errors:
+		push_error("Level %s: %s" % [path, error])
+	return level if errors.is_empty() else {}
 
 
 static func _check_node(

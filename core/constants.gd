@@ -17,7 +17,7 @@ const FONT_SIZE_TITLE: int = 120
 
 # Save and progress
 const SAVE_PATH: String = "user://save.json"
-const SAVE_VERSION: int = 2
+const SAVE_VERSION: int = 3
 const SAVE_TEMP_SUFFIX: String = ".tmp"
 const SAVE_BACKUP_SUFFIX: String = ".bak"
 const SAVE_CORRUPT_SUFFIX: String = ".corrupt"
@@ -92,6 +92,22 @@ const COINS_PER_STAR: int = 10
 const COINS_LEVEL_BONUS: int = 20
 const COINS_REPLAY: int = 5  # replay without more stars
 
+# Daily mission and weekly map (generated levels use negative ids and never store stars)
+const DAILY_LEVEL_ID: int = -1
+const WEEKLY_LEVEL_ID: int = -2
+const DAILY_SEED_MULT: int = 7919
+const DAILY_SEED_SALT: int = 17
+const WEEKLY_SEED_MULT: int = 104729
+const WEEKLY_SEED_SALT: int = 31
+const DAILY_DIFFICULTY: Array[int] = [1, 2, 2, 3, 3, 4, 4]  # generator tier per weekday, Monday first
+const WEEKLY_DIFFICULTY: int = 5
+const DAILY_REWARD_BASE: int = 30
+const DAILY_STREAK_STEP: int = 10  # extra coins per streak day
+const DAILY_STREAK_CAP: int = 7  # streak days that still add coins
+const DAILY_STREAK_MAX: int = 100000
+const WEEKLY_REWARD_BASE: int = 100
+const WEEKLY_REWARD_PER_STAR: int = 30
+
 # Scenes and flow
 const SCENE_BOOT: String = "res://scenes/boot.tscn"
 const SCENE_MAIN_MENU: String = "res://scenes/main_menu.tscn"
@@ -100,13 +116,16 @@ const SCENE_SETTINGS: String = "res://scenes/settings.tscn"
 const SCENE_GAME: String = "res://scenes/game.tscn"
 const SCENE_META_MAP: String = "res://scenes/meta_map.tscn"
 const SCENE_UPGRADES: String = "res://scenes/upgrades.tscn"
+const SCENE_DAILY: String = "res://scenes/daily.tscn"
 # Back button target per scene; the main menu quits, boot ignores back.
+# From a generated level (daily/weekly) SceneManager goes to SCENE_DAILY instead.
 const BACK_TARGETS: Dictionary = {
 	SCENE_GAME: SCENE_LEVEL_SELECT,
 	SCENE_LEVEL_SELECT: SCENE_MAIN_MENU,
 	SCENE_SETTINGS: SCENE_MAIN_MENU,
 	SCENE_META_MAP: SCENE_MAIN_MENU,
 	SCENE_UPGRADES: SCENE_MAIN_MENU,
+	SCENE_DAILY: SCENE_MAIN_MENU,
 }
 const FADE_SEC: float = 0.25
 const FADE_LAYER: int = 100

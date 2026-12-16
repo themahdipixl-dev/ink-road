@@ -17,6 +17,7 @@ func _ready() -> void:
 	_totals = UiFactory.label("", Constants.HUD_GOAL_FONT_SIZE, Constants.COLOR_GOLD)
 	column.add_child(_totals)
 	column.add_child(UiFactory.scene_button("Play", Constants.SCENE_LEVEL_SELECT))
+	column.add_child(UiFactory.scene_button("Daily", Constants.SCENE_DAILY))
 	column.add_child(UiFactory.scene_button("Trading posts", Constants.SCENE_META_MAP))
 	column.add_child(UiFactory.scene_button("Upgrades", Constants.SCENE_UPGRADES))
 	column.add_child(UiFactory.scene_button("Settings", Constants.SCENE_SETTINGS))

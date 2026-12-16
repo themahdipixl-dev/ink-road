@@ -17,7 +17,14 @@ func _on_completed(level_id: int, stars: int, stats: Dictionary) -> void:
 	var coins: Label = UiFactory.label(
 		"+%d coins" % int(stats.get("coins", 0)), Constants.HUD_FONT_SIZE, Constants.COLOR_GOLD
 	)
-	_open("Level complete", Constants.COLOR_INK, [star_row, coins], level_id + 1)
+	var extra: Array[Control] = [star_row, coins]
+	if stats.has("streak"):
+		extra.append(
+			UiFactory.label(
+				"Streak: %d days" % int(stats["streak"]), Constants.HUD_GOAL_FONT_SIZE, Constants.COLOR_GOLD
+			)
+		)
+	_open("Level complete", Constants.COLOR_INK, extra, level_id + 1)
 
 
 func _on_failed(_level_id: int, reason: String) -> void:
@@ -25,7 +32,7 @@ func _on_failed(_level_id: int, reason: String) -> void:
 	_open(text, Constants.COLOR_ERROR, [], 0)
 
 
-## `next_level` 0 or past the last level leaves Next disabled.
+## `next_level` 0 or past the last level leaves Next disabled (so it does for generated levels).
 func _open(title: String, color: Color, extra: Array[Control], next_level: int) -> void:
 	var shade := ColorRect.new()
 	shade.color = Color(Constants.COLOR_BG, Constants.RESULT_SHADE_ALPHA)
@@ -49,8 +56,9 @@ func _open(title: String, color: Color, extra: Array[Control], next_level: int) 
 		go_next = _start_level.bind(next_level)
 	column.add_child(UiFactory.button("Next", go_next))
 	column.add_child(UiFactory.button("Retry", func() -> void: EventBus.restart_requested.emit()))
+	var menu_scene: String = Constants.SCENE_DAILY if LevelLoader.is_generated() else Constants.SCENE_LEVEL_SELECT
 	column.add_child(
-		UiFactory.button("Menu", func() -> void: EventBus.scene_change_requested.emit(Constants.SCENE_LEVEL_SELECT))
+		UiFactory.button("Menu", func() -> void: EventBus.scene_change_requested.emit(menu_scene))
 	)
 	show()
 

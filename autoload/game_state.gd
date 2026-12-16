@@ -1,7 +1,7 @@
 extends Node
-## Permanent progress: coins, level stars, trading posts, upgrades, offline income and
-## settings. Saves on every change.
-## Must NOT draw UI or compute level rewards (see RewardCalc).
+## Permanent progress: coins, level stars, trading posts, upgrades, offline income, daily
+## mission records and settings. Saves on every change.
+## Must NOT draw UI or compute level rewards (see RewardCalc and DailyMission).
 
 var coins: int = 0
 var total_stars: int = 0
@@ -77,6 +77,34 @@ func set_level_stars(level_id: int, stars: int) -> void:
 	total_stars = _sum_stars()
 	_save()
 	EventBus.stars_changed.emit(total_stars)
+
+
+## A copy of the daily record: last_date, streak, weekly_week (see DailyMission).
+func get_daily() -> Dictionary:
+	return (_data["daily"] as Dictionary).duplicate()
+
+
+## Records a finished daily mission or weekly map once per day or week and returns
+## {"coins": reward, "streak": days}. The reward is 0 for a replay or a level without stars.
+## The caller adds the coins.
+func claim_special(special: Dictionary, stars: int) -> Dictionary:
+	var daily: Dictionary = _data["daily"]
+	var kind: String = str(special.get("kind", ""))
+	var key: int = int(special.get("key", DailyMission.INVALID_INDEX))
+	var result: Dictionary = {"coins": 0, "streak": int(daily["streak"])}
+	if stars <= 0 or DailyMission.is_done(daily, kind, key):
+		return result
+	if kind == DailyMission.KIND_DAILY:
+		daily["streak"] = DailyMission.next_streak(daily, key)
+		daily["last_date"] = DailyMission.date_key(key)
+	elif kind == DailyMission.KIND_WEEKLY:
+		daily["weekly_week"] = DailyMission.date_key(key)
+	else:
+		return result
+	_save()
+	result["coins"] = DailyMission.reward(kind, int(daily["streak"]), stars)
+	result["streak"] = int(daily["streak"])
+	return result
 
 
 func get_setting(key: String) -> Variant:
@@ -194,5 +222,8 @@ func _sum_stars() -> int:
 	return sum
 
 
+# Generated levels (daily mission, weekly map) have negative ids and never store stars.
 func _on_level_completed(level_id: int, stars: int, _stats: Dictionary) -> void:
+	if level_id < 0:
+		return
 	set_level_stars(level_id, stars)

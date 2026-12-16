@@ -7,6 +7,7 @@ var time_left: float = 0.0
 var is_over: bool = false
 
 var _level_id: int = 0
+var _special: Dictionary = {}  # {kind, key} of a daily mission or weekly map, else {}
 var _goals: Dictionary = {}  # good -> target
 var _delivered: Dictionary = {}  # good -> int
 var _two_budget_left: int = 0
@@ -20,6 +21,7 @@ var _reach: ReachCheck
 ## Call after the HUD is in the tree: emits the initial goal, time and start signals.
 func setup(level: Dictionary, reach: ReachCheck) -> void:
 	_level_id = int(level.get("id", 0))
+	_special = level.get("special", {})
 	_reach = reach
 	_budget = int(level.get("budget", 0))
 	time_left = float(level.get("time_limit", 0.0))
@@ -84,12 +86,23 @@ func _on_goods_delivered(_node_id: String, good: String, amount: int) -> void:
 func _win() -> void:
 	_end()
 	var stars: int = count_stars(_budget, time_left, _two_budget_left, _three_time_left)
-	# Read the old stars before level_completed makes GameState store the new ones.
-	var coins: int = RewardCalc.level_reward(GameState.get_level_stars(_level_id), stars)
+	var stats: Dictionary = {"budget_left": _budget, "time_left": time_left}
+	var coins: int = _reward(stars, stats)
 	GameState.add_coins(coins)
-	var stats: Dictionary = {"budget_left": _budget, "time_left": time_left, "coins": coins}
+	stats["coins"] = coins
 	Analytics.log_event("level_completed", {"level": _level_id, "stars": stars})
 	EventBus.level_completed.emit(_level_id, stars, stats)
+
+
+# Coins for this win. A daily mission also puts its streak in `stats`.
+func _reward(stars: int, stats: Dictionary) -> int:
+	if _special.is_empty():
+		# Read the old stars before level_completed makes GameState store the new ones.
+		return RewardCalc.level_reward(GameState.get_level_stars(_level_id), stars)
+	var claim: Dictionary = GameState.claim_special(_special, stars)
+	if str(_special.get("kind", "")) == DailyMission.KIND_DAILY:
+		stats["streak"] = int(claim["streak"])
+	return int(claim["coins"])
 
 
 func _fail(reason: String) -> void:

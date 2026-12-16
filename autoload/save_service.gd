@@ -53,7 +53,7 @@ func default_data() -> Dictionary:
 		"pending_income": 0,
 		"settings": {"language": "fa", "sfx": true, "music": true, "haptics": true},
 		"ads_removed": false,
-		"daily": {"last_date": "", "streak": 0},
+		"daily": {"last_date": "", "streak": 0, "weekly_week": ""},
 		"analytics_id": "",
 	}
 

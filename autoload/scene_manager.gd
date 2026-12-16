@@ -37,7 +37,10 @@ func _go_back() -> void:
 	if path == Constants.SCENE_MAIN_MENU:
 		get_tree().quit()
 	elif Constants.BACK_TARGETS.has(path):
-		EventBus.scene_change_requested.emit(Constants.BACK_TARGETS[path] as String)
+		var target: String = Constants.BACK_TARGETS[path]
+		if path == Constants.SCENE_GAME and LevelLoader.is_generated():
+			target = Constants.SCENE_DAILY
+		EventBus.scene_change_requested.emit(target)
 
 
 func _on_scene_change_requested(scene_path: String) -> void:
