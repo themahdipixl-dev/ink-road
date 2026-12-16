@@ -51,7 +51,7 @@ func default_data() -> Dictionary:
 		"upgrades": {"speed": 0, "capacity": 0, "road_discount": 0},
 		"last_seen_unix": 0,
 		"pending_income": 0,
-		"settings": {"language": "fa", "sfx": true, "music": true, "haptics": true},
+		"settings": {"language": "fa", "sfx": true, "music": true, "haptics": true, "tutorial": true},
 		"ads_removed": false,
 		"daily": {"last_date": "", "streak": 0, "weekly_week": ""},
 		"analytics_id": "",

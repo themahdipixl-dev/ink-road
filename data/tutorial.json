@@ -1,0 +1,41 @@
+{
+	"tuning": {
+		"hand_cycle_sec": 2.6,
+		"hand_radius": 34,
+		"hand_border": 6,
+		"hand_stem_x": 46,
+		"hand_stem_y": 150,
+		"press_shrink": 0.25,
+		"ripple_grow": 1.1,
+		"ripple_width": 6,
+		"trail_alpha": 0.5,
+		"appear_end": 0.15,
+		"move_end": 0.7,
+		"hold_end": 0.88,
+		"tap_press_end": 0.3,
+		"tap_hold_end": 0.7,
+		"step_default_sec": 4.0,
+		"font_size": 48,
+		"layer": 5,
+		"z_index": 100
+	},
+	"levels": {
+		"1": [
+			{"text": "This city makes silk.", "hand": {"kind": "tap", "at": "s"}, "advance": "timer", "seconds": 3.0},
+			{"text": "This city needs silk.", "hand": {"kind": "tap", "at": "a"}, "advance": "timer", "seconds": 3.0},
+			{"text": "Drag a road to connect them.", "hand": {"kind": "drag", "from": "s", "to": "a"}, "advance": "road_built"},
+			{"text": "Caravans carry the silk by themselves.", "advance": "goods_delivered"}
+		],
+		"2": [
+			{"text": "Roads cost budget. Watch the number at the top.", "advance": "timer", "seconds": 4.0},
+			{"text": "Connect the silk city to the junction.", "hand": {"kind": "drag", "from": "s", "to": "j"}, "advance": "road_built"},
+			{"text": "Spare budget and time earn more stars.", "advance": "timer", "seconds": 5.0}
+		],
+		"3": [
+			{"text": "Two cities need silk. Start with the junction.", "hand": {"kind": "drag", "from": "s", "to": "j"}, "advance": "road_built"},
+			{"text": "Now the first city.", "hand": {"kind": "drag", "from": "j", "to": "a"}, "advance": "road_built"},
+			{"text": "And the second one.", "hand": {"kind": "drag", "from": "j", "to": "b"}, "advance": "road_built"},
+			{"text": "Shorter roads save budget. Try for three stars.", "advance": "timer", "seconds": 5.0}
+		]
+	}
+}

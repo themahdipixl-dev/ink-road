@@ -26,3 +26,5 @@ signal offline_income_ready(amount: int)
 signal post_purchased(post_id: String)
 signal upgrade_purchased(key: String, level: int)
 signal setting_changed(key: String, value: Variant)
+signal tutorial_text_changed(text: String) # empty text hides the banner
+signal tutorial_skipped
