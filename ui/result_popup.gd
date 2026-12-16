@@ -1,7 +1,6 @@
 class_name ResultPopup
 extends CanvasLayer
 ## Win/lose popup: stars, coins, next/retry/menu. Must NOT compute results.
-## Next and menu stay disabled until the scene flow exists (stage 8).
 
 
 func _ready() -> void:
@@ -12,21 +11,22 @@ func _ready() -> void:
 	EventBus.level_failed.connect(_on_failed)
 
 
-func _on_completed(_level_id: int, stars: int, stats: Dictionary) -> void:
+func _on_completed(level_id: int, stars: int, stats: Dictionary) -> void:
 	var star_row := StarRow.new()
 	star_row.setup(stars)
 	var coins: Label = UiFactory.label(
 		"+%d coins" % int(stats.get("coins", 0)), Constants.HUD_FONT_SIZE, Constants.COLOR_GOLD
 	)
-	_open("Level complete", Constants.COLOR_INK, [star_row, coins])
+	_open("Level complete", Constants.COLOR_INK, [star_row, coins], level_id + 1)
 
 
 func _on_failed(_level_id: int, reason: String) -> void:
 	var text: String = "Time is up" if reason == "time" else "Out of budget"
-	_open(text, Constants.COLOR_ERROR, [])
+	_open(text, Constants.COLOR_ERROR, [], 0)
 
 
-func _open(title: String, color: Color, extra: Array[Control]) -> void:
+## `next_level` 0 or past the last level leaves Next disabled.
+func _open(title: String, color: Color, extra: Array[Control], next_level: int) -> void:
 	var shade := ColorRect.new()
 	shade.color = Color(Constants.COLOR_BG, Constants.RESULT_SHADE_ALPHA)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -44,7 +44,17 @@ func _open(title: String, color: Color, extra: Array[Control]) -> void:
 	column.add_child(UiFactory.label(title, Constants.HUD_FONT_SIZE, color))
 	for control in extra:
 		column.add_child(control)
-	column.add_child(UiFactory.button("Next", Callable()))
+	var go_next := Callable()
+	if next_level > 0 and next_level <= Constants.LEVEL_COUNT:
+		go_next = _start_level.bind(next_level)
+	column.add_child(UiFactory.button("Next", go_next))
 	column.add_child(UiFactory.button("Retry", func() -> void: EventBus.restart_requested.emit()))
-	column.add_child(UiFactory.button("Menu", Callable()))
+	column.add_child(
+		UiFactory.button("Menu", func() -> void: EventBus.scene_change_requested.emit(Constants.SCENE_LEVEL_SELECT))
+	)
 	show()
+
+
+func _start_level(level_id: int) -> void:
+	LevelLoader.requested_path = LevelLoader.level_path(level_id)
+	EventBus.scene_change_requested.emit(Constants.SCENE_GAME)

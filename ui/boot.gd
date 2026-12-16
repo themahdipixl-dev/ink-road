@@ -1,11 +1,15 @@
 extends Control
-## Boot screen: white background and the game title. Must NOT hold game logic.
+## Boot screen: white background and the game title, then opens the main menu.
+## Must NOT hold game logic.
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_add_background()
 	_add_title()
+	get_tree().create_timer(Constants.BOOT_DELAY_SEC).timeout.connect(
+		func() -> void: EventBus.scene_change_requested.emit(Constants.SCENE_MAIN_MENU)
+	)
 
 
 func _add_background() -> void:

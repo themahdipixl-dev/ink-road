@@ -1,5 +1,5 @@
 extends Node
-## Permanent progress: coins and level stars. Saves on every change.
+## Permanent progress: coins, level stars and settings. Saves on every change.
 ## Must NOT draw UI or compute level rewards.
 
 var coins: int = 0
@@ -37,6 +37,11 @@ func is_level_completed(level_id: int) -> bool:
 	return get_level_stars(level_id) > 0
 
 
+## The first level is always open; every other level opens when the one before it is completed.
+func is_level_unlocked(level_id: int) -> bool:
+	return level_id <= Constants.START_LEVEL or is_level_completed(level_id - 1)
+
+
 ## Only an improvement is stored.
 func set_level_stars(level_id: int, stars: int) -> void:
 	var clamped: int = clampi(stars, 0, Constants.MAX_LEVEL_STARS)
@@ -46,6 +51,15 @@ func set_level_stars(level_id: int, stars: int) -> void:
 	total_stars = _sum_stars()
 	_save()
 	EventBus.stars_changed.emit(total_stars)
+
+
+func get_setting(key: String) -> Variant:
+	return (_data["settings"] as Dictionary).get(key)
+
+
+func set_setting(key: String, value: Variant) -> void:
+	(_data["settings"] as Dictionary)[key] = value
+	_save()
 
 
 func _set_coins(value: int) -> void:

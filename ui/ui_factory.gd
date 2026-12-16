@@ -1,6 +1,6 @@
 class_name UiFactory
 extends RefCounted
-## Builds the plain black-on-white controls shared by HUD and popup. Must NOT hold state.
+## Builds the plain black-on-white controls shared by HUD, popup and menus. Must NOT hold state.
 
 
 static func label(text: String, size: int, color: Color = Constants.COLOR_INK) -> Label:
@@ -29,6 +29,19 @@ static func button(text: String, on_pressed: Callable) -> Button:
 	else:
 		node.disabled = true
 	return node
+
+
+## Wide button for full-screen menus.
+static func menu_button(text: String, on_pressed: Callable) -> Button:
+	var node: Button = button(text, on_pressed)
+	node.custom_minimum_size = Constants.MENU_BUTTON_SIZE
+	node.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	return node
+
+
+## Menu button that asks for a scene change through EventBus.
+static func scene_button(text: String, scene_path: String) -> Button:
+	return menu_button(text, func() -> void: EventBus.scene_change_requested.emit(scene_path))
 
 
 static func box() -> StyleBoxFlat:

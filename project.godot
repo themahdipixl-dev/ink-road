@@ -7,6 +7,7 @@ config_version=5
 config/name="Ink Road"
 run/main_scene="res://scenes/boot.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
+config/quit_on_go_back=false
 boot_splash/bg_color=Color(1, 1, 1, 1)
 
 [autoload]
@@ -16,6 +17,7 @@ SaveService="*res://autoload/save_service.gd"
 Analytics="*res://autoload/analytics.gd"
 AudioService="*res://autoload/audio_service.gd"
 GameState="*res://autoload/game_state.gd"
+SceneManager="*res://autoload/scene_manager.gd"
 
 [display]
 

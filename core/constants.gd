@@ -70,11 +70,28 @@ const DISPATCH_INTERVAL_SEC: float = 0.25
 
 # Level rules
 const START_LEVEL: int = 1
+const LEVEL_COUNT: int = 10  # raise when levels are added
 const MAX_GOODS_PER_CONSUMER: int = 2  # the city drawing fits two
 const LOSE_CHECK_INTERVAL_SEC: float = 1.0
 const UNREACHABLE_COST: int = 1000000000
 const COINS_PER_STAR: int = 10
 const COINS_LEVEL_BONUS: int = 20
+
+# Scenes and flow
+const SCENE_BOOT: String = "res://scenes/boot.tscn"
+const SCENE_MAIN_MENU: String = "res://scenes/main_menu.tscn"
+const SCENE_LEVEL_SELECT: String = "res://scenes/level_select.tscn"
+const SCENE_SETTINGS: String = "res://scenes/settings.tscn"
+const SCENE_GAME: String = "res://scenes/game.tscn"
+# Back button target per scene; the main menu quits, boot ignores back.
+const BACK_TARGETS: Dictionary = {
+	SCENE_GAME: SCENE_LEVEL_SELECT,
+	SCENE_LEVEL_SELECT: SCENE_MAIN_MENU,
+	SCENE_SETTINGS: SCENE_MAIN_MENU,
+}
+const FADE_SEC: float = 0.25
+const FADE_LAYER: int = 100
+const BOOT_DELAY_SEC: float = 0.8
 
 # UI (screen space)
 const UI_BORDER_WIDTH: int = 6
@@ -94,3 +111,20 @@ const RESULT_PANEL_WIDTH: float = 720.0
 const RESULT_SHADE_ALPHA: float = 0.85
 const RESULT_STAR_RADIUS: float = 80.0
 const RESULT_STAR_SPACING: float = 190.0
+
+# Menus (screen space)
+const MENU_BUTTON_SIZE: Vector2 = Vector2(640.0, 140.0)
+const MENU_SEPARATION: int = 48
+const MENU_TITLE_FONT_SIZE: int = 96
+const LEVEL_GRID_COLUMNS: int = 3
+const LEVEL_GRID_GAP: int = 48
+const LEVEL_BUTTON_SIZE: Vector2 = Vector2(260.0, 340.0)
+const LEVEL_CIRCLE_RADIUS: float = 110.0
+const LEVEL_NUMBER_FONT_SIZE: int = 88
+const LEVEL_STAR_RADIUS: float = 30.0
+const LEVEL_STAR_SPACING: float = 76.0
+const LEVEL_STAR_GAP: float = 70.0
+const LEVEL_STAR_OUTLINE: float = 4.0
+const LEVEL_LOCK_BODY: Vector2 = Vector2(64.0, 48.0)
+const LEVEL_LOCK_SHACKLE_RADIUS: float = 22.0
+const LEVEL_LOCK_ARC_POINTS: int = 24
