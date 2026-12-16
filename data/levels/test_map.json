@@ -2,10 +2,13 @@
   "id": 0,
   "name_key": "TEST_MAP",
   "budget": 600,
+  "time_limit": 120,
   "road_cost_per_unit": 0.2,
   "caravan_capacity": 4,
   "caravan_speed": 240,
   "caravan_count": 2,
+  "goals": {"deliver": {"silk": 10, "carpet": 6, "saffron": 4}},
+  "stars": {"two_budget_left": 80, "three_time_left": 40},
   "nodes": [
     {"id": "silk_src", "type": "producer", "pos": [200, 400], "good": "silk", "rate": 0.5},
     {"id": "spice_src", "type": "producer", "pos": [850, 450], "good": "spice", "rate": 0.4},
