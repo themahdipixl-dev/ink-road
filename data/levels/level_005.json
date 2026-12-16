@@ -1,0 +1,8 @@
+{"id": 5, "name_key": "LEVEL_5", "budget": 500, "time_limit": 110, "road_cost_per_unit": 0.2, "caravan_capacity": 4, "caravan_speed": 240, "caravan_count": 2, "goals": {"deliver": {"silk": 10, "carpet": 10}}, "stars": {"two_budget_left": 10, "three_time_left": 40},
+ "nodes": [
+  {"id": "s", "type": "producer", "pos": [200, 400], "good": "silk", "rate": 0.7},
+  {"id": "c", "type": "producer", "pos": [880, 500], "good": "carpet", "rate": 0.6},
+  {"id": "j", "type": "junction", "pos": [540, 950]},
+  {"id": "a", "type": "consumer", "pos": [250, 1500], "demand": {"silk": 10}},
+  {"id": "b", "type": "consumer", "pos": [850, 1450], "demand": {"carpet": 10}}
+ ]}

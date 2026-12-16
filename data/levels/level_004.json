@@ -1,0 +1,7 @@
+{"id": 4, "name_key": "LEVEL_4", "budget": 420, "time_limit": 110, "road_cost_per_unit": 0.2, "caravan_capacity": 4, "caravan_speed": 240, "caravan_count": 2, "goals": {"deliver": {"silk": 10, "spice": 10}}, "stars": {"two_budget_left": 50, "three_time_left": 45},
+ "nodes": [
+  {"id": "s", "type": "producer", "pos": [220, 400], "good": "silk", "rate": 0.7},
+  {"id": "p", "type": "producer", "pos": [860, 400], "good": "spice", "rate": 0.7},
+  {"id": "j", "type": "junction", "pos": [540, 850]},
+  {"id": "a", "type": "consumer", "pos": [540, 1500], "demand": {"silk": 10, "spice": 10}}
+ ]}
