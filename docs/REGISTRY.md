@@ -50,7 +50,7 @@ Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEv
 
 ## Level loading (stage 7)
 - `LevelLoader` (static): `load_level(path) -> Dictionary` ({} + `push_error` per problem), `validate(level) -> Array[String]`, `level_path(id)`, `start_path()`, `requested_path` (set it to choose the level).
-- `data/goods.json`: `goods: [{key, name_key, shape}]`; `Goods.exists(key)` replaces `Goods.SHAPES`.
+- `data/goods.json`: `goods: [{key, name_key, shape}]`; `Goods.exists(key)` replaces `Goods.SHAPES`; `Goods.keys()` lists the keys in file order (stage 11).
 - `RoadBuilder.add_preset(a, b)`: free, permanent road (edge cost 0).
 - A consumer demands at most 2 goods.
 
@@ -77,6 +77,19 @@ Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEv
 - `GameState`: `buy_post(id)`, `buy_upgrade(key)`, `get_upgrade_level(key)`, `get_owned_posts()`, `get_pending_income()`, `claim_offline_income(multiplier)`. Income accrues into `pending_income` on start and resume; `last_seen_unix` is stored every `HEARTBEAT_SEC`, on every save, pause and exit.
 - Upgrades are applied in `game.gd`: speed x(1+e), capacity +e, road cost x(1-e). `Dispatcher.setup(..., count, capacity_bonus)`: departure waits only for the base load.
 - Save version 2: added `pending_income`.
+
+## Generator, daily mission, weekly map (stage 11)
+- `data/generator.json`: `road_cost_per_unit`, `rate_step`, `layout` (3x5 jittered grid in 1080x1920 space; `roles` = grid rows per node role), `timing` (`draw_base_sec`, `draw_per_road_sec`, `time_round_sec`, `budget_round`, `min_budget_gap`, `star_share`), `tiers` (5 entries, tier 1 easiest: node counts, `goods_per_consumer`, demand and rate ranges, `caravans`, `capacity`, `speed`, `budget_slack`, `time_slack`).
+- `LevelGenerator` (static): `generate(seed, difficulty) -> Dictionary` (same seed + tier = same level; {} + `push_error` only if no valid level in `MAX_ATTEMPTS`), `check(level) -> String`, `tier_count()`, `config()`. One producer per good; every produced good is demanded; goal = total demand. Level id 0, no `special`.
+- `LevelSolver` (static): `solve(level) -> Array` of `[id, id]` (minimum spanning tree over all nodes, dead-end junctions removed), `total_cost(level, roads)`, `draw_seconds(road_count, timing)`, `estimate_seconds(level, roads)` (pessimistic: slowest good's production + all trips as full-network round trips / caravans + one more round trip; INF if not connected), `verify(level, timing) -> String` ("" = solvable: JSON rules, road length, cost <= budget, connected, 2 and 3 stars reachable).
+- Fitting: budget = cost x `budget_slack` (rounded up, at least cost + `min_budget_gap`); `time_limit` = estimate x `time_slack` + draw time (rounded up); `two_budget_left` and `three_time_left` = `star_share` of the spare budget / time.
+- `DailyMission` (static): `today_index()` (days since 1970-01-01 of the local date), `weekday_of(day)` (0 = Monday), `week_start(day)`, `date_key(day)` / `index_of_key(key)` ("YYYY-MM-DD", INVALID_INDEX if bad), `current_streak(daily, today)`, `next_streak(daily, key)`, `is_done(daily, kind, key)`, `reward(kind, streak, stars)`, `sanitize(raw)`, `daily_level(day)`, `weekly_level(day)`. Seeds: `day x DAILY_SEED_MULT + DAILY_SEED_SALT`; weekly uses the week start with the `WEEKLY_` constants. Tier: `Constants.DAILY_DIFFICULTY[weekday]`; weekly `WEEKLY_DIFFICULTY`.
+- Generated levels: id `-1` (daily) / `-2` (weekly) and `special: {kind: "daily"|"weekly", key: day index (daily) or week start index (weekly)}`. `GameState` ignores `level_completed` for negative ids (no stars).
+- `LevelLoader.use_generated(level)` stores the level and sets `requested_path = GENERATED_PATH`; `load_level(GENERATED_PATH)` validates and returns a copy; `is_generated()`. Setting `requested_path` to a normal level leaves this mode. Back and the popup Menu from a generated level go to `SCENE_DAILY`; Next is disabled; Retry reloads the same level.
+- Rewards (paid once per day / week, replays pay 0): daily = `DAILY_REWARD_BASE` + (min(streak, `DAILY_STREAK_CAP`) - 1) x `DAILY_STREAK_STEP` + stars x `COINS_PER_STAR`; weekly = `WEEKLY_REWARD_BASE` + stars x `WEEKLY_REWARD_PER_STAR`. Streak: yesterday done = +1, today again = unchanged, else 1. `LevelRunner` asks `GameState.claim_special(special, stars) -> {coins, streak}` (records, does not add coins) and puts `streak` in `stats` for daily missions; the popup shows it.
+- `GameState`: `get_daily() -> Dictionary` (copy), `claim_special(special, stars)`.
+- Scene `daily` (`SCENE_DAILY`, from the main menu button "Daily"; back -> main menu).
+- Save version 3: `daily.weekly_week` (date key of the Monday of the last finished weekly map). `daily.last_date` is the date key of the last finished daily mission.
 
 ## EventBus signals
 ```gdscript
@@ -109,7 +122,7 @@ signal upgrade_purchased(key: String, level: int)
 - `SaveService`: `load_data(path) -> Dictionary`, `save_data(data, path) -> bool`, `delete_files(path)`, `default_data()`.
 - `Analytics`: `log_event(event_name, params)`.
 - `AudioService`: `play_sfx(name)`, `play_music(name)`.
-- `GameState`: `coins`, `total_stars`, `add_coins(n)`, `spend_coins(n) -> bool`, `get_level_stars(id)`, `is_level_completed(id)`, `is_level_unlocked(id)`, `set_level_stars(id, stars)`, `get_setting(key)`, `set_setting(key, value)`, `reset_progress()`. Records stars on `level_completed`.
+- `GameState`: `coins`, `total_stars`, `add_coins(n)`, `spend_coins(n) -> bool`, `get_level_stars(id)`, `is_level_completed(id)`, `is_level_unlocked(id)`, `set_level_stars(id, stars)`, `get_setting(key)`, `set_setting(key, value)`, `get_daily()`, `claim_special(special, stars)`, `reset_progress()`. Records stars on `level_completed` (not for negative ids).
 - `SceneManager`: no public API; reacts to `scene_change_requested` and the back button.
 
 ## Level JSON (`data/levels/level_001.json`)
@@ -125,15 +138,15 @@ signal upgrade_purchased(key: String, level: int)
  "goals":{"deliver":{"silk":10}},
  "stars":{"two_budget_left":50,"three_time_left":40}}
 ```
-`caravan_count` is optional (default 1). Positions are in 1080x1920 space. 1 star: goal done. 2: also budget left >= `two_budget_left`. 3: 2 stars and time left >= `three_time_left`.
+`caravan_count` is optional (default 1). Positions are in 1080x1920 space. 1 star: goal done. 2: also budget left >= `two_budget_left`. 3: 2 stars and time left >= `three_time_left`. Generated levels (stage 11) have the same format plus the optional `special` key.
 
 ## Save (`user://save.json`, plus `.bak`, `.tmp`, `.corrupt`)
 ```json
-{"version":2,"coins":0,"total_stars":0,"level_stars":{"1":3},
+{"version":3,"coins":0,"total_stars":0,"level_stars":{"1":3},
  "owned_posts":["post_1"],"upgrades":{"speed":0,"capacity":0,"road_discount":0},
  "last_seen_unix":0,"pending_income":0,
  "settings":{"language":"fa","sfx":true,"music":true,"haptics":true},
- "ads_removed":false,"daily":{"last_date":"","streak":0},"analytics_id":""}
+ "ads_removed":false,"daily":{"last_date":"","streak":0,"weekly_week":""},"analytics_id":""}
 ```
 
 ## Economy (initial)
