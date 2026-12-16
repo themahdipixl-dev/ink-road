@@ -3,18 +3,20 @@
 Godot 4.8, GDScript, Compatibility renderer, portrait 1080x1920. Repo `themahdipixl-dev/ink-road`. Chat with the user in Persian; code, comments and docs in English; Persian only in game text.
 
 ## Start of every chat
-Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the needed part of `docs/REGISTRY.md`. If the previous stage is unfinished, say so and wait.
+Read this file, `docs/PROGRESS.md`, `docs/STAGE16.md`, `docs/stages/stage-NN.md`, and only the needed part of `docs/REGISTRY.md`. If the previous stage is unfinished, say so and wait.
 
 ## Which file for which task
 | Task | File |
 |---|---|
 | Colors, sizes, names, tuning numbers | `core/constants.gd` |
+| Economy numbers (rewards, posts, upgrades, sim assumptions) | `data/economy.json`, `core/economy.gd` |
+| Economy simulator | `tools/sim_economy.gd`, `tools/sim_economy.tscn` |
 | Sound, music, particle, shake and haptic numbers; sound definitions | `data/juice.json`, `core/juice_config.gd` |
 | Signals | `autoload/event_bus.gd` |
 | Coins, stars, posts, upgrades, offline income, level progress, unlock, settings values, daily record and claim, debug reset | `autoload/game_state.gd` |
 | Save load/write, backup, corrupt-file recovery, default save | `autoload/save_service.gd` |
 | Save version upgrades, sanitizing loaded values | `core/save_migration.gd` |
-| Trading posts and upgrades data, prices, effects | `core/meta_catalog.gd`, `data/posts.json`, `data/upgrades.json` |
+| Post and upgrade prices, income, effects | `core/meta_catalog.gd` |
 | Offline income math, clock defense | `core/idle_income.gd` |
 | Trading post map | `ui/meta_map.gd`, `scenes/meta_map.tscn` |
 | Upgrade shop | `ui/upgrades.gd`, `scenes/upgrades.tscn` |
@@ -30,13 +32,14 @@ Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the need
 | Tutorial text banner and Skip button | `ui/tutorial_banner.gd` |
 | Texts (every visible string), translations en/fa | `translations/strings.csv` |
 | Language, `Loc.t/fmt/num/digits`, UI font, text direction | `core/loc.gd`, `tools/fetch_font.sh` (font download) |
-| Event logging | `autoload/analytics.gd` |
-| Scene change, fade, back button, global theme, startup language | `autoload/scene_manager.gd` |
+| Event logging (local), D1/D7 return | `autoload/analytics.gd` |
+| Privacy text and analytics toggle | `ui/privacy_panel.gd` |
+| Scene change, fade, back button, global theme, startup language, menu battery saving | `autoload/scene_manager.gd` |
 | Save robustness and reward test | `tools/test_save.gd`, `tools/test_save.tscn` |
 | Boot screen | `ui/boot.gd`, `scenes/boot.tscn` |
 | Main menu | `ui/main_menu.gd`, `scenes/main_menu.tscn` |
 | Level select grid | `ui/level_select.gd`, `ui/level_button.gd`, `scenes/level_select.tscn` |
-| Settings screen (toggles, language, digits, replay tutorial, debug reset) | `ui/settings.gd`, `scenes/settings.tscn` |
+| Settings screen (toggles, language, digits, replay tutorial, privacy, contact, debug reset) | `ui/settings.gd`, `scenes/settings.tscn` |
 | Daily mission / weekly map screen | `ui/daily_screen.gd`, `scenes/daily.tscn` |
 | UI theme in code | `ui/theme_builder.gd` |
 | Game scene root, wiring | `core/game.gd`, `scenes/game.tscn` |
@@ -67,7 +70,7 @@ Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the need
 | Level test | `tools/test_level.gd`, `tools/test_level.tscn` |
 | Road test | `tools/test_roads.gd`, `tools/test_roads.tscn` |
 | Pan, pinch zoom, wheel zoom | `core/map_camera.gd` |
-| Project settings, autoload order, input emulation | `project.godot` |
+| Project settings, autoload order, input emulation, max fps | `project.godot` |
 | Signals, formats, economy, input rules | `docs/REGISTRY.md` |
 
 ## Layout
