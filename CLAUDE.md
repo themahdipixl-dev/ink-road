@@ -9,6 +9,7 @@ Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the need
 | Task | File |
 |---|---|
 | Colors, sizes, names, tuning numbers | `core/constants.gd` |
+| Sound, music, particle, shake and haptic numbers; sound definitions | `data/juice.json`, `core/juice_config.gd` |
 | Signals | `autoload/event_bus.gd` |
 | Coins, stars, posts, upgrades, offline income, level progress, unlock, settings values, daily record and claim, debug reset | `autoload/game_state.gd` |
 | Save load/write, backup, corrupt-file recovery | `autoload/save_service.gd` |
@@ -19,7 +20,10 @@ Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the need
 | Upgrade shop | `ui/upgrades.gd`, `scenes/upgrades.tscn` |
 | Offline income popup | `ui/offline_popup.gd` |
 | Coin reward rules for a finished level | `core/reward_calc.gd` |
-| Sound, music | `autoload/audio_service.gd` |
+| Sound and music playback, event sounds, button click | `autoload/audio_service.gd` |
+| Building sounds and music from data (synth) | `core/sfx_synth.gd` |
+| Phone vibration | `core/haptics.gd` |
+| Game-scene feedback (bursts, coin pops, shake, haptic triggers) | `core/juice.gd`, `core/fx_burst.gd`, `core/fx_coin_pop.gd` |
 | Event logging | `autoload/analytics.gd` |
 | Scene change, fade, back button, global theme | `autoload/scene_manager.gd` |
 | Save robustness and reward test | `tools/test_save.gd`, `tools/test_save.tscn` |
@@ -41,7 +45,7 @@ Read this file, `docs/PROGRESS.md`, `docs/stages/stage-NN.md`, and only the need
 | Good icons and shapes | `core/goods.gd`, `core/shape_draw.gd` |
 | Road rules, drag, long-press removal, budget | `core/road_builder.gd` |
 | Road graph data | `core/map_graph.gd` |
-| Road and drag-preview drawing | `core/road.gd`, `core/road_preview.gd` |
+| Road drawing (grow animation) and drag-preview drawing | `core/road.gd`, `core/road_preview.gd` |
 | Shortest path | `core/path_finder.gd` |
 | Caravan movement, load, drawing | `core/caravan.gd` |
 | Producer output queue | `core/output_queue.gd` |

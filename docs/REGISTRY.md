@@ -91,6 +91,17 @@ Project setting `emulate_touch_from_mouse=true`: game code handles only `InputEv
 - Scene `daily` (`SCENE_DAILY`, from the main menu button "Daily"; back -> main menu).
 - Save version 3: `daily.weekly_week` (date key of the Monday of the last finished weekly map). `daily.last_date` is the date key of the last finished daily mission.
 
+## Juice (stage 12)
+- `data/juice.json`: `audio` (`sfx_rate`, `music_rate`, volumes in dB, `sfx_voices`, `min_gap_sec`, `attack_sec`, `release_sec`, `chord_fade_sec`, `default_music`, `sfx: {name: {wave: sine|triangle|square, segments: [[freq_start, freq_end, seconds, volume], ...]}}`, `music: {track: {bpm, volume, chords: [{notes: [Hz], beats}]}}`), `fx` (`max_nodes`, `road_draw_sec`, `road_draw_ease`, `pop_*`, `bursts: {road|delivery|win: {count, speed, speed_min, life, size, drag}}`, `shake: {event: [strength_px, seconds]}`), `haptics` (`event: milliseconds`).
+- `JuiceConfig.section(key) -> Dictionary` (static, cached): `audio`, `fx`, `haptics`.
+- `SfxSynth` (static, thread-safe): `build_sfx(spec, rate, attack, release)`, `build_music(spec, rate, fade)` -> `AudioStreamWAV` (16-bit mono; music loops).
+- `AudioService.play_sfx(name)` (needs the `sfx` setting on; same sound is rate-limited by `min_gap_sec`), `play_music(track)` (needs the `music` setting on; empty name stops; builds the track on a worker thread the first time). It also plays sounds for `road_built` (`road_build`), `road_removed` (`road_remove`), `goods_delivered` (`deliver`), `level_completed` (`win`), `level_failed` (`fail`), `post_purchased` / `upgrade_purchased` / `ad_reward_granted` (`purchase`), and `click` for every `BaseButton` added to the tree. Starts the `default_music` track after startup. Process mode: always (sounds play while the tree is paused).
+- `Haptics.pulse(event_name)` (static): vibrates for `haptics[event_name]` ms if the `haptics` setting is on.
+- `Juice` (Node2D, in `game.gd`): `setup(camera, cities)`. Bursts at both cities on `road_built`, at the city plus a `FxCoinPop` ("+N") on `goods_delivered`, a gold burst at the camera center on `level_completed`; shake through `Camera2D.offset`; haptics on road built/removed, delivery, win, lose. Live effect nodes are capped by `fx.max_nodes`.
+- `Road` grows out of its first node over `road_draw_sec` (presets too).
+- New signal `setting_changed(key, value)`: emitted by the Settings screen after a toggle; `AudioService` reacts to `music`.
+- Android export (stage 17) needs the VIBRATE permission for haptics.
+
 ## EventBus signals
 ```gdscript
 signal level_started(level_id: int)
@@ -116,12 +127,13 @@ signal scene_change_requested(scene_path: String)
 signal offline_income_ready(amount: int)
 signal post_purchased(post_id: String)
 signal upgrade_purchased(key: String, level: int)
+signal setting_changed(key: String, value: Variant)
 ```
 
 ## Autoload API (load order as listed)
 - `SaveService`: `load_data(path) -> Dictionary`, `save_data(data, path) -> bool`, `delete_files(path)`, `default_data()`.
 - `Analytics`: `log_event(event_name, params)`.
-- `AudioService`: `play_sfx(name)`, `play_music(name)`.
+- `AudioService`: `play_sfx(name)`, `play_music(track)` (see Juice, stage 12).
 - `GameState`: `coins`, `total_stars`, `add_coins(n)`, `spend_coins(n) -> bool`, `get_level_stars(id)`, `is_level_completed(id)`, `is_level_unlocked(id)`, `set_level_stars(id, stars)`, `get_setting(key)`, `set_setting(key, value)`, `get_daily()`, `claim_special(special, stars)`, `reset_progress()`. Records stars on `level_completed` (not for negative ids).
 - `SceneManager`: no public API; reacts to `scene_change_requested` and the back button.
 
