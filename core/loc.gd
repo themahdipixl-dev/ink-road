@@ -46,7 +46,9 @@ static func language() -> String:
 
 
 static func is_rtl() -> bool:
-	return TranslationServer.is_rtl()
+	return TextServerManager.get_primary_interface().is_locale_right_to_left(
+		TranslationServer.get_locale()
+	)
 
 
 ## Translated text for a key; the key itself when it is missing.
